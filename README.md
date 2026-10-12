@@ -5,11 +5,11 @@
 
 | Role | Full Name | Roll Number | GitHub Username | Key Algorithmic Contribution |
 | :--- | :--- | :--- | :--- | :--- |
-| **Member 1 (Lead)** | | | | |
-| **Member 2** | | | | |
-| **Member 3** | | | | |
-| **Member 4** | | | | |
-| **Member 5** | | | | |
+| **Member 1 (Lead)** |Metla Gowtham Venkata Mahesh |24AI10037 |Gowtham_Mahesh | |
+| **Member 2** | Pareddi Sai Dinesh Reddy|24AI10041 | saidinesh1904| |
+| **Member 3** |Bokka Navadeep Pavan |24AI10019 | navadeeppavan| |
+| **Member 4** |Sabavath Arun Singh | 24AI10005| arunsinghsabavth| |
+| **Member 5** |Avinash Sappati |24AI10001 |AvinashSappati | |
 
 - **Assigned MuJoCo Environment:** `[e.g., Hopper-v5 / HalfCheetah-v5 / Ant-v5]`
 - **Algorithms Implemented:** `[e.g., PPO, TD3, SAC]`
