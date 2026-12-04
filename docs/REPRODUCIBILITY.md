@@ -8,7 +8,7 @@ python -m venv .venv
 .venv\Scripts\activate
 pip install -r requirements.txt
 ```
-`requirements.txt` pins the versions recorded from the development environment and explains the optional CUDA build of torch. A clean installation was tested on 3 December 2026 (section 7).
+`requirements.txt` pins the versions recorded from the development environment and explains the optional CUDA build of torch. A clean installation was tested (section 7).
 
 ## 2. Check the code
 ```powershell
@@ -27,7 +27,7 @@ Not repeated by `reproduce.py`:
 
 | Item | Command or source |
 |---|---|
-| Original 30 November PPO run and its fall analysis | `train_ppo.py`, `analyze_falls.py` |
+| Original first PPO run and its fall analysis | `train_ppo.py`, `analyze_falls.py` |
 | Sample-efficiency table | `sample_efficiency.py --name <name>` |
 | Speed benchmarks | `benchmark_speed.py` |
 | One-off diagnostics in `results/analysis/` | saved outputs only |
@@ -65,13 +65,19 @@ Figures are drawn from saved CSVs in `logs/` and `results/`. The PDF is printed 
 ## 6. What "reproducible" means here
 - **Verified:** all 105 benchmarked evaluations (2,100 episodes) replayed exactly on the same machine.
 - **Verified:** with default settings, the changed code reproduced batch1 training episodes exactly in short checks (from-scratch and tabular methods, PPO, A2C, DQN, Double DQN).
-- **Not reproduced:** the 30 November PPO seed-42 run and the batch1 seed-42 run matched for 402 training episodes, then diverged. The cause is not confirmed.
+- **Not reproduced:** the original PPO seed-42 run and the batch1 seed-42 run matched for 402 training episodes, then diverged. The cause is not confirmed.
 - **Not tested:** another machine or a full retraining. A clean virtual environment was tested (section 7). Do not expect identical training results elsewhere.
 - Resumed Stable-Baselines3 runs are not bit-for-bit identical to uninterrupted ones. No batch1 run needed resuming.
 - **Code that produced the results:** `results/experiments/batch1/code_snapshot/` (16 files) and `results/experiments/batch2/code_snapshot/` (18 files) hold copies of the Python source used when each batch was planned; the SHA-256 of every file matches `code_sha256` in the batch's `plan.json`. They contain only experiment code, no configuration or private data. Later jobs added to batch2 (for example the retrained DQN and the shaping runs) used the code of that time; those per-addition snapshots are kept only on the authors' machines, but their hashes are recorded under `additions` in `batch2/plan.json`. The current root files differ from the batch1 snapshot because of later changes (new variants, shaping, gait, the QA fixes), so compare against the snapshot, not the root files, when checking how a batch1 result was produced.
 
-## 7. Final QA, 3 December 2026
-**Clean install.** A new environment `reproduction/venv_qa_20261203/` (the existing `.venv` was not touched) was filled with `pip install -r requirements.txt` (CPU torch 2.11.0+cpu). `pip check` found no conflicts. In it, `python reproduce.py --quick --name quick_cleanvenv_20261203` finished in about 4.5 minutes: 75 of 75 tests, batch1 12/12 and batch2 17/17 tiny jobs (0 failed, 0 skipped), benchmark with 0 replay mismatches, robustness, comparison and a video. Windows 11, Python 3.13.2 only; other systems untested.
+## 7. Final verification
+**Clean install.** A new virtual environment (separate from the development one) was filled with `pip install -r requirements.txt` (CPU torch 2.11.0+cpu). `pip check` found no conflicts. In it, `python reproduce.py --quick` finished in about 4.5 minutes: 75 of 75 tests, batch1 12/12 and batch2 17/17 tiny jobs (0 failed, 0 skipped), benchmark with 0 replay mismatches, robustness, comparison and a video. Windows 11, Python 3.13.2 only; other systems untested.
+
+**Copy of the submitted files.** The same quick reproduction (all 75 tests and all 8 pipeline steps, 0 failed and 0 skipped jobs) was run in a copy that contains only the submitted files, and all 105 saved model hashes, including normalization files, matched.
+
+**Fresh-clone test (reported by the team lead).** An independent test cloned this repository, created a new environment and ran `python reproduce.py --quick`; it was reported successful. We did not observe that run ourselves.
+
+**Not tested.** Full-scale retraining as one command (many hours), other operating systems, and other hardware. The quick mode only shows that every pipeline step runs with tiny budgets; its numbers are not results.
 
 **Fixes made (each confirmed by reading the code, and covered by a test):**
 | Area | Problem | Fix |

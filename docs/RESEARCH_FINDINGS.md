@@ -1,6 +1,6 @@
 # Research findings
 
-Last updated: 1 December 2026. Walker2d-v5; original runs = **batch1**, retraining and reward shaping = **batch2**.
+Walker2d-v5; original runs = **batch1**, retraining and reward shaping = **batch2**.
 
 **How to read this file**
 - **Verified:** measured, and saved in this repository.
@@ -223,7 +223,7 @@ HD, 0.5× speed, live telemetry. Each video has a `.json` file with models, seed
 - All 105 benchmarked evaluations replayed exactly on the same machine.
 - With default settings, the changed code reproduced batch1 training episodes exactly in short checks (all from-scratch and tabular methods, PPO, A2C, DQN and Double DQN).
 - Screening and retrained runs with the same setting and seed 42 gave identical critic-check numbers.
-- **Not reproduced:** the 30 November PPO seed-42 run and the batch1 seed-42 run matched for 402 training episodes, then diverged. The cause is not confirmed.
+- **Not reproduced:** the original PPO seed-42 run and the batch1 seed-42 run matched for 402 training episodes, then diverged. The cause is not confirmed.
 - Not tested: another machine, or a clean installation.
 
 ## 12. Limitations

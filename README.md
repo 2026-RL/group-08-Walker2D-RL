@@ -2,18 +2,24 @@
 
 **Group 08: learning to walk with Walker2d-v5.** We compare reinforcement learning algorithms for 2D bipedal locomotion in Gymnasium/MuJoCo. This README reports only results that are saved in this repository.
 
-> **Current state (1 Dec 2026):** 11 algorithms (plus a PPO normalization setting and a random baseline) were trained with 3 seeds each, and the weak ones were then retrained. Main findings:
-> - **Walking:** with a training-only flight penalty and speed cap (plus small effort and posture terms), PPO met our walking criteria in **all 60 test episodes with no falls**. Without shaping, no policy ever met them: the high scorers run or hop, mostly airborne.
-> - **DQN:** switching to **3-step returns** stopped its Q-values from growing and raised test reward from about 140 to 1,150 (1-step against 3-step, nothing else changed).
-> - **PPO:** a falling learning rate with normalization gave 3862 ± 2129 at 500k steps (original: 1454 ± 343).
-> - **REINFORCE, actor-critic and tabular methods still fall** in nearly every or every test episode.
->
-> **Report:** [two-page PDF](report/Group08_Walker2D_Report_r2.pdf). Evidence, limits and open questions: [`docs/RESEARCH_FINDINGS.md`](docs/RESEARCH_FINDINGS.md). Reproduction: [`docs/REPRODUCIBILITY.md`](docs/REPRODUCIBILITY.md). Slides: [`media/PPT/Group08_Walker2D_Presentation_r2.pptx`](media/PPT/Group08_Walker2D_Presentation_r2.pptx) ([PDF copy](media/PPT/Group08_Walker2D_Presentation_r2.pdf)); slide-show playback was tested. Team contributions were confirmed by the team lead (3 Dec 2026).
+> ### Final deliverables
+> - **Final presentation video (about 6 min 10 s, 1080p):** [`media/PPT/Group08_Walker2D_Final_Presentation.mp4`](media/PPT/Group08_Walker2D_Final_Presentation.mp4)
+> - **Presentation slides:** [PowerPoint](media/PPT/Group08_Walker2D_Presentation_r2.pptx) · [PDF](media/PPT/Group08_Walker2D_Presentation_r2.pdf)
+> - **Two-page report:** [`report/Group08_Walker2D_Report_r2.pdf`](report/Group08_Walker2D_Report_r2.pdf)
+> - **Evidence and limits:** [`docs/RESEARCH_FINDINGS.md`](docs/RESEARCH_FINDINGS.md) · **Reproduction notes:** [`docs/REPRODUCIBILITY.md`](docs/REPRODUCIBILITY.md)
+
+**Main findings.** 11 algorithms (plus a PPO normalization setting and a random baseline) were trained with 3 seeds each, and the weak ones were then retrained.
+- **Walking:** with a training-only flight penalty and speed cap (plus small effort and posture terms), PPO met our walking criteria in **all 60 test episodes with no falls**. Without shaping, no policy ever met them: the high scorers run or hop, mostly airborne.
+- **DQN:** switching to **3-step returns** stopped its Q-values from growing and raised test reward from about 140 to 1,150 (1-step against 3-step, nothing else changed).
+- **PPO:** a falling learning rate with normalization gave 3862 ± 2129 at 500k steps (original: 1454 ± 343).
+- **REINFORCE, actor-critic and tabular methods still fall** in nearly every or every test episode.
+
+**Contents:** [1 Environment Setup](#1-environment-setup) · [2 Algorithm Implementation](#2-algorithm-implementation) · [3 Training and Evaluation](#3-training-and-evaluation) · [4 Comparative Analysis](#4-comparative-analysis) · [5 Reward Shaping and Ablation Studies](#5-reward-shaping-and-ablation-studies) · [6 Robustness Evaluation](#6-robustness-evaluation) · [7 Reproducibility](#7-reproducibility) · [8 Final Deliverables](#8-final-deliverables) · [Limitations](#limitations) · [References](#references)
 
 ## Team Identification & Environment Details
 > **Mandatory:** Every team member must fill out their real name and institutional roll number below.
 
-| Role | Full Name | Roll Number | GitHub Username | Key Algorithmic Contribution (confirmed by the team lead, 3 Dec 2026) |
+| Role | Full Name | Roll Number | GitHub Username | Key Algorithmic Contribution (confirmed by the team lead) |
 | :--- | :--- | :--- | :--- | :--- |
 | **Member 1 (Lead)** | Metla Gowtham Venkata Mahesh | 24AI10037 | gowthamlaptop17-cloud | PPO, normalization, tuning, failure analysis |
 | **Member 2** | Pareddi Sai Dinesh Reddy | 24AI10041 | saidinesh1904 | REINFORCE, REINFORCE with baseline, Actor-Critic |
@@ -24,12 +30,10 @@
 
 - **Assigned MuJoCo Environment:** `Walker2d-v5`
 - **Algorithms Implemented:** our own code for REINFORCE, REINFORCE with baseline, one-step actor-critic, Q-learning and SARSA; Stable-Baselines3 for PPO, SAC, TD3, A2C and DQN; Double DQN (our target computation on Stable-Baselines3's DQN); and a random baseline.
-- **3-Minute YouTube Showcase Link:** _pending_
-- **GitHub Release (High-Res MP4 & PDF Report):** _pending_
 
 ---
 
-## Problem Formulation
+## 1. Environment Setup
 Taken from the Gymnasium `Walker2d-v5` source with default settings. **Performance is always evaluated on this unmodified environment and reward.** Only the robustness tests perturb physics or signals, and only the reward-shaping runs add training-reward terms.
 
 | Item | Definition |
@@ -42,52 +46,48 @@ Taken from the Gymnasium `Walker2d-v5` source with default settings. **Performan
 
 States and actions are continuous, so tabular methods cannot be applied directly, and DQN needs the actions to be discretized.
 
+**Software.** Windows 11, Python 3.13.2; exact package versions are pinned in [`requirements.txt`](requirements.txt) (Gymnasium 1.4.0 with MuJoCo 4.0.1, Stable-Baselines3 2.9.2, PyTorch 2.11.0, NumPy 2.5.5). Setup commands are in [section 7](#7-reproducibility). The environment was installed from `requirements.txt` into new virtual environments and passed the unit tests and the quick reproduction.
+
+### Troubleshooting
+- **"Refusing to write into existing output":** choose a new `--run-name` or `--out-dir`. This protects earlier results.
+- **Video recording fails:** MuJoCo needs a working OpenGL driver.
+- **GPU:** PPO was trained on CPU. In our short SAC and DQN timing runs, this laptop's CPU was also faster than its GPU.
+
 ---
 
-## Results
-There are two sets of runs. **batch1** uses settings fixed in advance, with no tuning on Walker2d. **batch2** retrains the weak methods and studies reward shaping. batch1 files and models were not changed. **± is the standard deviation across 3 training seeds**, except where stated. Each trained model is tested for 20 deterministic episodes (reset seeds 10000–10019).
+## 2. Algorithm Implementation
+### PPO (implemented, Stable-Baselines3)
+An on-policy actor-critic method that limits each policy update by clipping the probability ratio between new and old policies. Advantages use generalized advantage estimation. We use the Stable-Baselines3 implementation; our code covers training setup, logging, evaluation and analysis.
 
-### Retrained weak methods (batch2)
-Settings were chosen by one-seed screening on development seeds, using [rules written in advance](experiments/README.md). **Only these methods got extra tuning**, so this is not a ranking of equally tuned algorithms.
-
-| Algorithm | Reward: original → retrained | Fall rate | Main change |
+| Hyperparameter | Value | Hyperparameter | Value |
 |---|---|---|---|
-| PPO | 1454 ± 343 → **3862 ± 2129** | 88% → 33% | normalization, learning rate falling to 0 |
-| A2C | 203 ± 176 → **1657 ± 408** | 100% → 40% | normalization, 8 environments |
-| Double DQN | 49 ± 3 → **1222 ± 645** | 100% → 82% | 64 actions, normalization, lower learning rate, 3-step returns |
-| DQN | 14 ± 23 → **1149 ± 357** | 100% → 72% | same as Double DQN |
-| REINFORCE + baseline | 249 ± 4 → **506 ± 44** | 100% → 100% | normalization, batched updates, no γ^t weight |
-| REINFORCE | 237 ± 20 → **386 ± 40** | 100% → 100% | normalization, batched updates, no γ^t weight |
-| One-step actor-critic | 145 ± 186 → 343 ± 251 | 100% → 97% | bounded action mean, normalization |
-| SARSA | 188 ± 101 → 202 ± 100 | 100% → 100% | 4× the steps (2M): no real gain |
+| Rollout steps | 2048 | Discount γ | 0.99 |
+| Minibatch size | 64 | GAE λ | 0.95 |
+| Epochs per update | 10 | Clip range | 0.2 |
+| Learning rate | 3e-4 | Entropy coefficient | 0.0 |
+| Value coefficient | 0.5 | Max gradient norm | 0.5 |
+| Actor and critic | separate, 2 × 64, tanh | Observation normalization | off |
+| Parallel environments | 1 | Device | CPU |
 
-All rows use 500k steps except retrained SARSA. Q-learning was not retrained because neither screening variant improved it. SAC and TD3 were not retrained ([reasons](docs/RESEARCH_FINDINGS.md#9-sample-efficiency-and-compute)).
+These are the original settings. Saved configuration: [`models/ppo/seed_42/config.json`](models/ppo/seed_42/config.json). Retrained settings for all algorithms are in [`variants.py`](variants.py) and [`docs/ALGORITHMS.md`](docs/ALGORITHMS.md#7-retrained-settings-batch2).
 
-![Original and improved settings](results/comparison/final_corrected_20261203/before_after.png)
+### All algorithms
+Design choices, course page references, the action and state reductions, and the methods we did not apply (dynamic programming, LQR, full tabular) are in [`docs/ALGORITHMS.md`](docs/ALGORITHMS.md).
 
-![Learning curves before and after](results/comparison/final_corrected_20261203/curves_before_after.png)
+| Algorithm | Implementation |
+|---|---|
+| REINFORCE, REINFORCE with baseline, one-step actor-critic | our PyTorch code ([`policy_gradient.py`](policy_gradient.py)) |
+| Q-learning, SARSA (reduced state and action sets) | our code ([`tabular.py`](tabular.py)) |
+| Double DQN | our target computation on Stable-Baselines3's DQN ([`discrete.py`](discrete.py)) |
+| DQN | Stable-Baselines3 with our action discretization |
+| PPO, SAC, TD3, A2C | Stable-Baselines3 ([`sb3_learner.py`](sb3_learner.py)) |
 
-### Reward shaping: from hopping and running to walking
-PPO, 1M steps. Shaping changes **only the training reward**; every number below is measured on the original environment. "Walking-like" is [our definition](gait.py), fixed before any shaping run finished. Each of the first four rows adds terms to the row above.
+Each batch run saves its exact settings in `models/<algorithm>/<batch>_<group>/seed_<n>/config.json`.
 
-| Training reward | Original reward | Fall rate | Flight (no foot down) | Torques at limit | Walking-like episodes |
-|---|---|---|---|---|---|
-| Original | 4242 ± 605 | 22% | 61% | 39% | 0% |
-| + effort and posture terms | 3902 ± 721 | 37% | 59% | 39% | 0% |
-| **+ flight penalty and speed cap** | 2830 ± 46 | **0%** | **1.5%** | **4.6%** | **100%** |
-| + one-foot and alternation bonuses | 2124 ± 1262 | 33% | 11% | 9% | 37% |
-| Probe: healthy reward tripled (separate) | 4396 ± 490 | 13% | 49% | 44% | 0% |
+---
 
-![Reward-shaping ablation](results/comparison/final_corrected_20261203/shaping_ablation.png)
-
-- The walking policy trades about one third of the original reward, and about half the speed, for a stable walk. The flight limit in our criteria overlaps with the flight penalty; alternating steps (97%, corrected rule, see `docs/REPRODUCIBILITY.md` section 7) and feet passing each other were **not** directly rewarded.
-- The original reward does not penalize being airborne, and TD3's effort cost is about 0.1% of its reward. The reward therefore does not discourage hopping, running or large torques much.
-- The probe did **not** make the agent stand still.
-
-### Robustness (no retraining)
-At the same 1M budget, the walking policy fell less often than unshaped PPO in **all 14** perturbed conditions. At half friction it fell in 0% of episodes against 95%. TD3 (500k) fell less under stronger observation noise and the strongest pushes. [Table and limits](docs/RESEARCH_FINDINGS.md#8-robustness).
-
-![Falls under perturbations](results/comparison/final_corrected_20261203/robustness_falls.png)
+## 3. Training and Evaluation
+There are two sets of runs. **batch1** uses settings fixed in advance, with no tuning on Walker2d. **batch2** retrains the weak methods and studies reward shaping. batch1 files and models were not changed. **± is the standard deviation across 3 training seeds**, except where stated. Each trained model is tested for 20 deterministic episodes (reset seeds 10000–10019); training-time curves use separate development seeds (20000 onward), so test seeds never guide training.
 
 ### Original settings (batch1): about 500k environment steps
 Three seeds give only a rough idea of variability.
@@ -121,6 +121,47 @@ These runs use twice the environment steps of the table above.
 
 Full tables and per-seed values: [`summary.md`](results/summary/batch1/final_20261201_054349/summary.md), [`per_seed.csv`](results/summary/batch1/final_20261201_054349/per_seed.csv). Raw test episodes: [`results/evaluation/batch1/`](results/evaluation/batch1/). Per-seed training curves: [`logs/`](logs/).
 
+### Original PPO run (first trained run, seed 42, 501,760 steps)
+This earlier run is kept unchanged. It scored 733.72 ± 97.03 (± across episodes) with deterministic actions and 663.83 ± 24.97 with stochastic actions, and fell in 20/20 test episodes in both. Its last 100 training episodes averaged 645.23 reward. Training took 21 min 14 s.
+
+The batch's seed-42 PPO run is a **separate run** and scored 1284.1 at 501,760 steps. Its first 402 training episodes matched the original, then the two diverged. The cause is not confirmed; known differences include the CPU thread count (8 against 1) and the training script. The same seed therefore did not reproduce the same result across these two setups.
+
+The original random baseline (10 episodes, seeds 42–51) scored 2.70 ± 5.92 ([`random_baseline_rewards.csv`](random_baseline_rewards.csv)).
+
+### Why the original PPO policy falls
+Full analysis: [`docs/PPO_FALL_ANALYSIS.md`](docs/PPO_FALL_ANALYSIS.md).
+
+- All 20 deterministic episodes end because the torso drops below 0.8 m.
+- The agent leans forward with both feet mostly planted, pushes off with the right foot, lands on the left, and collapses. The right foot touches down again in only 2 of 20 episodes.
+- 65% of its reward is forward velocity. Between 300k and 501,760 steps (development seeds), velocity rose from 1.31 to 1.87 m/s, while episode length fell from 282 to 264 steps.
+- batch1 tested two possible causes: more steps helped some seeds but not all, and normalization alone showed no clear effect.
+- Later runs: a falling learning rate cut falls sharply, and shaping with a flight penalty and speed cap removed test falls ([follow-up](docs/PPO_FALL_ANALYSIS.md#7-follow-up-learning-rate-decay-and-reward-shaping-batch2)).
+
+![PPO checkpoint progression](results/analysis/ppo_seed42_falls/checkpoint_progression.png)
+
+---
+
+## 4. Comparative Analysis
+### Retrained weak methods (batch2)
+Settings were chosen by one-seed screening on development seeds, using [rules written in advance](experiments/README.md). **Only these methods got extra tuning**, so this is not a ranking of equally tuned algorithms.
+
+| Algorithm | Reward: original → retrained | Fall rate | Main change |
+|---|---|---|---|
+| PPO | 1454 ± 343 → **3862 ± 2129** | 88% → 33% | normalization, learning rate falling to 0 |
+| A2C | 203 ± 176 → **1657 ± 408** | 100% → 40% | normalization, 8 environments |
+| Double DQN | 49 ± 3 → **1222 ± 645** | 100% → 82% | 64 actions, normalization, lower learning rate, 3-step returns |
+| DQN | 14 ± 23 → **1149 ± 357** | 100% → 72% | same as Double DQN |
+| REINFORCE + baseline | 249 ± 4 → **506 ± 44** | 100% → 100% | normalization, batched updates, no γ^t weight |
+| REINFORCE | 237 ± 20 → **386 ± 40** | 100% → 100% | normalization, batched updates, no γ^t weight |
+| One-step actor-critic | 145 ± 186 → 343 ± 251 | 100% → 97% | bounded action mean, normalization |
+| SARSA | 188 ± 101 → 202 ± 100 | 100% → 100% | 4× the steps (2M): no real gain |
+
+All rows use 500k steps except retrained SARSA. Q-learning was not retrained because neither screening variant improved it. SAC and TD3 were not retrained ([reasons](docs/RESEARCH_FINDINGS.md#9-sample-efficiency-and-compute)).
+
+![Original and improved settings](results/comparison/final_corrected_20261203/before_after.png)
+
+![Learning curves before and after](results/comparison/final_corrected_20261203/curves_before_after.png)
+
 ### Sample efficiency (batch1)
 Curves use development seeds (20000 onward), not the test seeds. The line is the mean over seeds; the band spans the lowest to the highest seed. The first three plots have different vertical scales.
 
@@ -149,75 +190,6 @@ These observations describe the original settings. Some explanations that were u
 - **Fairness note:** batch1 settings were fixed before the batch, with no per-algorithm tuning on Walker2d. These are not each method's best possible results.
 - **Sample efficiency across both batches** (steps to reach set development rewards, and run times): [`sample_efficiency.md`](results/comparison/final_corrected_20261203/sample_efficiency.md). TD3 made the best use of environment steps; retrained PPO needed far less wall time per run than TD3 or SAC.
 
-### Original PPO run (30 Nov, seed 42, 501,760 steps)
-This earlier run is kept unchanged. It scored 733.72 ± 97.03 (± across episodes) with deterministic actions and 663.83 ± 24.97 with stochastic actions, and fell in 20/20 test episodes in both. Its last 100 training episodes averaged 645.23 reward. Training took 21 min 14 s.
-
-The batch's seed-42 PPO run is a **separate run** and scored 1284.1 at 501,760 steps. Its first 402 training episodes matched the original, then the two diverged. The cause is not confirmed; known differences include the CPU thread count (8 against 1) and the training script. The same seed therefore did not reproduce the same result across these two setups.
-
-The original Week 1 baseline (10 episodes, seeds 42–51) scored 2.70 ± 5.92 ([`random_baseline_rewards.csv`](random_baseline_rewards.csv)).
-
-### Videos
-All videos show live telemetry: speed, torso height and angle, reward components, foot contact and joint torques. A matching `.json` file lists models, seeds and results. All listed videos are HD (1440×720) at 0.5× speed.
-
-| Video | Content | How the model was chosen |
-|---|---|---|
-| [`media/untrained_demo.mp4`](media/untrained_demo.mp4) | Random actions, 10 episodes | not trained |
-| [`media/trained_algo1.mp4`](media/trained_algo1.mp4) | Algorithm 1: **original** PPO seed 42, 500k (unstable) | the first trained run |
-| [`media/trained_algo2.mp4`](media/trained_algo2.mp4) | Algorithm 2: SAC seed 44, 500k; 6/20 test falls | median development seed |
-| [`media/improved_walking.mp4`](media/improved_walking.mp4) | **Walking** PPO (flight penalty and speed cap), seed 42, 1M | best walking condition, then middle-ranked seed, on development seeds |
-| [`media/improved_ppo.mp4`](media/improved_ppo.mp4) | Retrained PPO seed 43, 500k | median development seed |
-| [`media/before_after.mp4`](media/before_after.mp4) | A2C, actor-critic, REINFORCE with baseline, DQN: original then retrained | median development seed of each |
-| [`media/failure_cases.mp4`](media/failure_cases.mp4) | Falls, TD3's airborne hop, and the healthy-reward probe | **failures chosen on purpose** |
-| [`media/trained_td3.mp4`](media/trained_td3.mp4) | TD3 seed 44: no falls, mostly airborne hop (75% flight) | median development seed |
-| [`media/trained_ppo_representative.mp4`](media/trained_ppo_representative.mp4) | Original-setting PPO seed 42, 1M; 16/20 test falls | median development seed |
-
-Test scores were not used to choose which model to show. A video shows only a few episodes; the tables use all of them.
-
-Earlier lower-resolution versions of these videos are not part of this repository.
-
-### Why the original PPO policy falls
-Full analysis: [`docs/PPO_FALL_ANALYSIS.md`](docs/PPO_FALL_ANALYSIS.md).
-
-- All 20 deterministic episodes end because the torso drops below 0.8 m.
-- The agent leans forward with both feet mostly planted, pushes off with the right foot, lands on the left, and collapses. The right foot touches down again in only 2 of 20 episodes.
-- 65% of its reward is forward velocity. Between 300k and 501,760 steps (development seeds), velocity rose from 1.31 to 1.87 m/s, while episode length fell from 282 to 264 steps.
-- batch1 tested two possible causes: more steps helped some seeds but not all, and normalization alone showed no clear effect.
-- Later runs: a falling learning rate cut falls sharply, and shaping with a flight penalty and speed cap removed test falls ([follow-up](docs/PPO_FALL_ANALYSIS.md#7-follow-up-learning-rate-decay-and-reward-shaping-batch2-1-dec-2026)).
-
-![PPO checkpoint progression](results/analysis/ppo_seed42_falls/checkpoint_progression.png)
-
----
-
-## Algorithms
-
-### PPO (implemented, Stable-Baselines3)
-An on-policy actor-critic method that limits each policy update by clipping the probability ratio between new and old policies. Advantages use generalized advantage estimation. We use the Stable-Baselines3 implementation; our code covers training setup, logging, evaluation and analysis.
-
-| Hyperparameter | Value | Hyperparameter | Value |
-|---|---|---|---|
-| Rollout steps | 2048 | Discount γ | 0.99 |
-| Minibatch size | 64 | GAE λ | 0.95 |
-| Epochs per update | 10 | Clip range | 0.2 |
-| Learning rate | 3e-4 | Entropy coefficient | 0.0 |
-| Value coefficient | 0.5 | Max gradient norm | 0.5 |
-| Actor and critic | separate, 2 × 64, tanh | Observation normalization | off |
-| Parallel environments | 1 | Device | CPU |
-
-These are the original settings. Saved configuration: [`models/ppo/seed_42/config.json`](models/ppo/seed_42/config.json). Retrained settings for all algorithms are in [`variants.py`](variants.py) and [`docs/ALGORITHMS.md`](docs/ALGORITHMS.md#7-retrained-settings-batch2).
-
-### All algorithms
-Design choices, course page references, the action and state reductions, and the methods we did not apply (dynamic programming, LQR, full tabular) are in [`docs/ALGORITHMS.md`](docs/ALGORITHMS.md).
-
-| Algorithm | Implementation |
-|---|---|
-| REINFORCE, REINFORCE with baseline, one-step actor-critic | our PyTorch code ([`policy_gradient.py`](policy_gradient.py)) |
-| Q-learning, SARSA (reduced state and action sets) | our code ([`tabular.py`](tabular.py)) |
-| Double DQN | our target computation on Stable-Baselines3's DQN ([`discrete.py`](discrete.py)) |
-| DQN | Stable-Baselines3 with our action discretization |
-| PPO, SAC, TD3, A2C | Stable-Baselines3 ([`sb3_learner.py`](sb3_learner.py)) |
-
-Each batch run saves its exact settings in `models/<algorithm>/<batch>_<group>/seed_<n>/config.json`.
-
 ### Comparative Performance Summary
 In place of convergence timesteps we list the first development-seed check with reward of at least 1000 (checks about every 25k steps). Reaching it does not mean training has converged.
 
@@ -233,47 +205,34 @@ All other algorithms are in the main comparison table above. The [cross-batch sa
 
 ---
 
-## 5-Week Milestone Deliverables & Progress Tracker
-A box is ticked only when the item exists and has been checked.
+## 5. Reward Shaping and Ablation Studies
+PPO, 1M steps. Shaping changes **only the training reward**; every number below is measured on the original environment. "Walking-like" is [our definition](gait.py), fixed before any shaping run finished. Each of the first four rows adds terms to the row above.
 
-- [x] **Week 1: Environment Rigging & Baseline Rollout**
-  - [x] Locked unique MuJoCo environment (Walker2d-v5, assigned to Group 08).
-  - [x] Created working conda/venv environment with `requirements.txt` (clean reinstall tested in a fresh virtual environment on the same machine, 3 Dec 2026).
-  - [x] Random policy rollout recorded and verified in `media/untrained_demo.mp4`.
-- [ ] **Week 2: First Continuous Control Policy**
-  - [x] Implemented Algorithm 1 (PPO).
-  - [ ] Training curve over 3 seeds committed to `logs/` (curves are saved in `logs/`; not committed yet).
-  - [x] Rollout video of trained policy 1 saved to `media/trained_algo1.mp4` (one seed, unstable).
-- [x] **Week 3: Off-Policy Comparison**
-  - [x] Implemented Algorithm 2 (SAC; also TD3).
-  - [x] Comparative sample-efficiency plot (reward vs. timesteps) added to `README.md`.
-  - [x] Rollout video saved to `media/trained_algo2.mp4` (SAC seed 44).
-- [ ] **Week 4: Benchmarking & Ablation Study**
-  - [x] Evaluated third algorithm or conducted hyperparameter/reward shaping ablation (both done).
-  - [x] Failure mode and reward hacking behaviors captured in `media/failure_cases.mp4` (falls, a gait the reward fails to rule out, and a healthy-reward probe; the probe produced no stand-still exploit).
-  - [ ] Draft 2-page project report pushed to `report/` ([written](report/Group08_Walker2D_Report_r2.pdf); not pushed yet).
-- [ ] **Week 5: Code Freeze, Final Showcase & Report**
-  - [ ] Codebase cleaned, formatted, and fully reproducible via single CLI command (`reproduce.py` exists and its quick mode passes on our laptop; the full rerun was not executed as one command; no formatter was run; a clean-install quick reproduction passed on the same machine on 3 Dec 2026; another machine and the full rerun are untested).
-  - [x] Slides for the 7-minute presentation (`media/PPT/`, r2); PowerPoint slide-show playback tested.
-  - [ ] Presentation recording saved in `media/PPT/` (or YouTube link at the top of this README if over 100 MB).
-  - [ ] 3-minute technical summary video uploaded to YouTube (unlisted) and linked above.
-  - [ ] Final PDF report and HD videos tagged as GitHub Release `v1.0`.
+| Training reward | Original reward | Fall rate | Flight (no foot down) | Torques at limit | Walking-like episodes |
+|---|---|---|---|---|---|
+| Original | 4242 ± 605 | 22% | 61% | 39% | 0% |
+| + effort and posture terms | 3902 ± 721 | 37% | 59% | 39% | 0% |
+| **+ flight penalty and speed cap** | 2830 ± 46 | **0%** | **1.5%** | **4.6%** | **100%** |
+| + one-foot and alternation bonuses | 2124 ± 1262 | 33% | 11% | 9% | 37% |
+| Probe: healthy reward tripled (separate) | 4396 ± 490 | 13% | 49% | 44% | 0% |
 
-### Progress log (actual dates)
-| Date | Work |
-|---|---|
-| 12 Oct 2026 | Repository created from the course template; team table filled |
-| 30 Nov 2026 | Random baseline; PPO seed 42 training; safe output handling and unified evaluator; official evaluations; telemetry videos; fall analysis; speed benchmarks |
-| 30 Nov – 1 Dec 2026 | Remaining algorithms and automated runner; 36 training runs (1 Dec, 00:38–05:44 IST) with test evaluations; summary tables and plots |
-| 1 Dec 2026 | HD videos of TD3, SAC and PPO; weak-algorithm audit; deliverable cross-check |
-| 1 Dec 2026 | Screening and retraining of weak methods and reward-shaping ablation (batch2: 78 runs, 33 of them screening trials); common benchmark with gait measures; robustness tests; final plots and videos; research findings; one-command reproduction |
-| 3 Dec 2026 | Final QA: gait and recovery fixes, clean-install quick reproduction, 75 of 75 tests; report and slides revision 2; team contributions confirmed by the team lead; slide-show playback of the slides tested |
-| 1 Dec 2026 | Saved-file verification and tests (67 of 67); two-page report and reproducibility notes; draft slides |
+![Reward-shaping ablation](results/comparison/final_corrected_20261203/shaping_ablation.png)
+
+- The walking policy trades about one third of the original reward, and about half the speed, for a stable walk. The flight limit in our criteria overlaps with the flight penalty; alternating steps (97%, corrected rule, see `docs/REPRODUCIBILITY.md` section 7) and feet passing each other were **not** directly rewarded.
+- The original reward does not penalize being airborne, and TD3's effort cost is about 0.1% of its reward. The reward therefore does not discourage hopping, running or large torques much.
+- The probe did **not** make the agent stand still.
 
 ---
 
-## Quickstart Instructions
-Developed on Windows 11 with Python 3.13.2. Full notes, including what has **not** been tested: [`docs/REPRODUCIBILITY.md`](docs/REPRODUCIBILITY.md).
+## 6. Robustness Evaluation
+At the same 1M budget, the walking policy fell less often than unshaped PPO in **all 14** perturbed conditions. At half friction it fell in 0% of episodes against 95%. TD3 (500k) fell less under stronger observation noise and the strongest pushes. [Table and limits](docs/RESEARCH_FINDINGS.md#8-robustness).
+
+![Falls under perturbations](results/comparison/final_corrected_20261203/robustness_falls.png)
+
+---
+
+## 7. Reproducibility
+Developed and tested on Windows 11 with Python 3.13.2. Full notes, including what has **not** been tested: [`docs/REPRODUCIBILITY.md`](docs/REPRODUCIBILITY.md).
 
 ```powershell
 # Setup (see requirements.txt for the optional CUDA build of torch)
@@ -320,6 +279,14 @@ python benchmark_speed.py
 
 Resumed Stable-Baselines3 runs are not bit-for-bit identical to uninterrupted ones; our from-scratch and tabular code passes a bit-exact resume test. No batch1 run needed resuming.
 
+### Verification status
+- **Unit tests:** 75 of 75 pass.
+- **Saved results:** all 105 saved test evaluations (2,100 episodes) replay exactly from the saved models; model and normalization-file hashes match the values recorded at evaluation.
+- **Quick reproduction (`python reproduce.py --quick`):** passed in a new virtual environment and from a copy containing only the submitted files.
+- **Fresh-clone quick reproduction:** an independent test (clone of this repository, new environment, `python reproduce.py --quick`) was reported successful by the team lead.
+- **Not tested:** full-scale retraining as one command (many hours; the original runs were launched as separate batch steps), other operating systems, and other hardware. Do not expect identical training results elsewhere.
+- Details, fixes found during verification and recovery limitations: [`docs/REPRODUCIBILITY.md`](docs/REPRODUCIBILITY.md).
+
 ### Repository layout
 | Path | Purpose |
 |---|---|
@@ -339,13 +306,68 @@ Resumed Stable-Baselines3 runs are not bit-for-bit identical to uninterrupted on
 | `models/`, `results/`, `logs/` | Final models (and 500k checkpoints used in evaluations), results, learning curves |
 | `media/` | Simulation videos; slides in `media/PPT/` |
 | `docs/` | Findings, algorithms, reproduction notes and analyses |
+| `.github/` | Course grading-rubric template |
 
 Any local `seed_999` folders are a 2,048-step pipeline smoke test, not a result.
 
-### Troubleshooting
-- **"Refusing to write into existing output":** choose a new `--run-name` or `--out-dir`. This protects earlier results.
-- **Video recording fails:** MuJoCo needs a working OpenGL driver.
-- **GPU:** PPO was trained on CPU. In our short SAC and DQN timing runs, this laptop's CPU was also faster than its GPU.
+---
+
+## 8. Final Deliverables
+| Deliverable | Location |
+|---|---|
+| Final presentation video (about 6 min 10 s, 1920×1080) | [`media/PPT/Group08_Walker2D_Final_Presentation.mp4`](media/PPT/Group08_Walker2D_Final_Presentation.mp4) |
+| Presentation slides | [PowerPoint](media/PPT/Group08_Walker2D_Presentation_r2.pptx), [PDF](media/PPT/Group08_Walker2D_Presentation_r2.pdf) |
+| Two-page report | [`report/Group08_Walker2D_Report_r2.pdf`](report/Group08_Walker2D_Report_r2.pdf) (source: [`report/report.html`](report/report.html)) |
+| Algorithm implementations, run scripts, tests | repository root, [`tests/`](tests/) |
+| Training curves (3 seeds) | [`logs/`](logs/) |
+| Evaluations, benchmark, comparison tables and plots | [`results/`](results/) |
+| Trained models and normalization files | [`models/`](models/) |
+| Simulation videos (untrained, trained, failure cases and more) | [`media/`](media/), listed below |
+| Research findings, algorithm notes, reproduction notes | [`docs/`](docs/) |
+
+### Videos
+All videos show live telemetry: speed, torso height and angle, reward components, foot contact and joint torques. A matching `.json` file lists models, seeds and results. All listed videos are HD (1440×720) at 0.5× speed.
+
+| Video | Content | How the model was chosen |
+|---|---|---|
+| [`media/untrained_demo.mp4`](media/untrained_demo.mp4) | Random actions, 10 episodes | not trained |
+| [`media/trained_algo1.mp4`](media/trained_algo1.mp4) | Algorithm 1: **original** PPO seed 42, 500k (unstable) | the first trained run |
+| [`media/trained_algo2.mp4`](media/trained_algo2.mp4) | Algorithm 2: SAC seed 44, 500k; 6/20 test falls | median development seed |
+| [`media/improved_walking.mp4`](media/improved_walking.mp4) | **Walking** PPO (flight penalty and speed cap), seed 42, 1M | best walking condition, then middle-ranked seed, on development seeds |
+| [`media/improved_ppo.mp4`](media/improved_ppo.mp4) | Retrained PPO seed 43, 500k | median development seed |
+| [`media/before_after.mp4`](media/before_after.mp4) | A2C, actor-critic, REINFORCE with baseline, DQN: original then retrained | median development seed of each |
+| [`media/failure_cases.mp4`](media/failure_cases.mp4) | Falls, TD3's airborne hop, and the healthy-reward probe | **failures chosen on purpose** |
+| [`media/trained_td3.mp4`](media/trained_td3.mp4) | TD3 seed 44: no falls, mostly airborne hop (75% flight) | median development seed |
+| [`media/trained_ppo_representative.mp4`](media/trained_ppo_representative.mp4) | Original-setting PPO seed 42, 1M; 16/20 test falls | median development seed |
+
+Test scores were not used to choose which model to show. A video shows only a few episodes; the tables use all of them.
+
+Earlier lower-resolution versions of these videos are not part of this repository.
+
+### Milestone tracker (course checklist)
+A box is ticked only when the item exists in this repository and has been checked.
+
+- [x] **Week 1: Environment Rigging & Baseline Rollout**
+  - [x] Locked unique MuJoCo environment (Walker2d-v5, assigned to Group 08).
+  - [x] Created working conda/venv environment with `requirements.txt` (reinstalled in new virtual environments; see section 7).
+  - [x] Random policy rollout recorded and verified in `media/untrained_demo.mp4`.
+- [x] **Week 2: First Continuous Control Policy**
+  - [x] Implemented Algorithm 1 (PPO).
+  - [x] Training curve over 3 seeds in `logs/`.
+  - [x] Rollout video of trained policy 1 saved to `media/trained_algo1.mp4` (one seed, unstable).
+- [x] **Week 3: Off-Policy Comparison**
+  - [x] Implemented Algorithm 2 (SAC; also TD3).
+  - [x] Comparative sample-efficiency plot (reward vs. timesteps) added to `README.md`.
+  - [x] Rollout video saved to `media/trained_algo2.mp4` (SAC seed 44).
+- [x] **Week 4: Benchmarking & Ablation Study**
+  - [x] Evaluated third algorithm or conducted hyperparameter/reward shaping ablation (both done).
+  - [x] Failure mode and reward hacking behaviors captured in `media/failure_cases.mp4` (falls, a gait the reward fails to rule out, and a healthy-reward probe; the probe produced no stand-still exploit).
+  - [x] Two-page project report in `report/` ([`Group08_Walker2D_Report_r2.pdf`](report/Group08_Walker2D_Report_r2.pdf)).
+- [ ] **Week 5: Code Freeze, Final Showcase & Report**
+  - [x] Codebase reproducible via single CLI command (`reproduce.py`). Quick mode is verified; full-scale retraining as one command was not run, and no automatic code formatter was run.
+  - [x] Final presentation slides and recorded presentation video in `media/PPT/` (see the links at the top).
+  - [ ] **3-minute technical summary video on YouTube (unlisted) linked here: not submitted. This remains an outstanding course requirement.** No separate three-minute video was produced.
+  - [ ] Final PDF report and HD videos tagged as GitHub Release `v1.0` (pending).
 
 ---
 

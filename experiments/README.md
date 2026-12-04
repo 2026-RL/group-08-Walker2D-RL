@@ -6,7 +6,7 @@ Job files are read by [`run_experiments.py`](../run_experiments.py) with `--spec
 |---|---|
 | `batch2.json` | Screening trials (group names start with `screen_`), then the retraining runs chosen from them |
 
-## Selection rule (written on 1 Dec 2026, before any screening result)
+## Selection rule (written before any screening result)
 1. Screening uses training seed 42 only and **development** evaluation seeds. Screening runs are never scored on the test seeds.
 2. Score = mean development reward over the **last three** evaluation points.
 3. Reference = the batch1 run of the same algorithm, seed 42, scored the same way at the same step. For Q-learning and SARSA the screening budget is 2M steps and the reference is the 500k batch1 run, so the budgets differ.
@@ -16,7 +16,7 @@ Job files are read by [`run_experiments.py`](../run_experiments.py) with `--spec
 
 Limits: one screening seed is a noisy basis for a choice. Seed 42 is reused in retraining, so seeds 43 and 44 are the cleaner evidence.
 
-## Second DQN / Double DQN round (written on 1 Dec 2026, before its results)
+## Second DQN / Double DQN round (written before its results)
 **Why:** the first-round setting screened well at 200k steps, but at 500k its development reward rose and then fell back, and 4 of the 6 retrained models have very large Q-values ([check](../results/analysis/improved_dqn_q/q_values.json)). *Correction, added after the round: three models had mean max-Q above 5,000, two more were at 161 and 336, and one was at 27. The rule below was not changed.*
 
 - Group names start with `screen2_`. The variants keep the first-round setting and add: slow target updates (`soft`), 3-step returns (`nstep3`), or both with gamma 0.98 (`stable`).

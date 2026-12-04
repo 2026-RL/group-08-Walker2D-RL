@@ -1,6 +1,6 @@
 # Weak algorithms: audit and proposed fixes
 
-Date: 2026-12-01. Sections 1–4 are the audit of batch1 **as written before any retraining**. What happened when the fixes were run is in section 5.
+Sections 1–4 are the audit of batch1 **as written before any retraining**. What happened when the fixes were run is in section 5.
 
 Method: review of the update code, plus read-only checks of the saved final models on development seeds. Script and raw output: [`results/analysis/weak_algorithm_audit/`](../results/analysis/weak_algorithm_audit/output.txt). Each rollout check is small (1–5 episodes per model).
 
@@ -57,7 +57,7 @@ Times use throughput measured in batch1 while several runs shared the CPU. Times
 
 **Recommendation:** run steps 0–2. Stop a method after its pilot if it misses its threshold, and report that as a negative result. Skip step 3 unless the report and slides are already on track.
 
-## 5. Outcome (added after retraining, 1 Dec 2026)
+## 5. Outcome (added after retraining)
 The team approved autonomous screening and retraining. Screening used the rule in [`experiments/README.md`](../experiments/README.md) (at least 20% above the batch1 run), **not** the pilot thresholds proposed above, with longer pilots and more variants. Test results use three seeds. Full numbers: [`RESEARCH_FINDINGS.md`](RESEARCH_FINDINGS.md).
 
 | Method | Test reward, batch1 → retrained | Was the audit's explanation supported? |

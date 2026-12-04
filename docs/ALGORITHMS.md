@@ -65,7 +65,7 @@ Settings: replay 100k, learning starts at 10k, batch 128, one update every 4 ste
 - Equal environment steps does not mean equal computation: SAC and TD3 do far more gradient updates per step.
 
 ## 6. Outcome of batch1
-All 36 runs finished. Results, plots and takeaways are in the [README](../README.md#results); full tables are in [`results/summary/batch1/final_20261201_054349/`](../results/summary/batch1/final_20261201_054349/summary.md).
+All 36 runs finished. Results, plots and takeaways are in the [README](../README.md#3-training-and-evaluation); full tables are in [`results/summary/batch1/final_20261201_054349/`](../results/summary/batch1/final_20261201_054349/summary.md).
 
 A follow-up check of the from-scratch policy-gradient models (one deterministic episode per model, development seed 20000) is saved in [`policy_gradient_diagnostic_batch1`](../results/analysis/policy_gradient_diagnostic_batch1/output.txt):
 

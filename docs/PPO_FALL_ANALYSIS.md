@@ -76,7 +76,7 @@ The first two have since been tested in batch1 (section 6). The others are **not
 
 Limits of sections 1–4: one training seed, deterministic actions for most measures, and foot contact sampled once per control step (every 8 ms).
 
-## 6. Follow-up: longer training and normalization (batch1, 1 Dec 2026)
+## 6. Follow-up: longer training and normalization (batch1)
 New PPO runs with the same hyperparameters, 3 seeds each, trained to about 1M steps. The 500k column is the first checkpoint past 500k **of the same run**. Falls are out of 20 deterministic test episodes (seeds 10000–10019). Data: [`per_seed.csv`](../results/summary/batch1/final_20261201_054349/per_seed.csv).
 
 | Setting | Seed | Falls at 500k | Falls at 1M | Reward at 500k | Reward at 1M |
@@ -94,7 +94,7 @@ New PPO runs with the same hyperparameters, 3 seeds each, trained to about 1M st
 - Sections 1–4 describe only the original policy. The falls of the new policies have not been analysed in this way.
 - Under other algorithms, all three TD3 models completed all 20 test episodes without falling. This shows that staying up is achievable in this environment; it does not explain why PPO falls.
 
-## 7. Follow-up: learning-rate decay and reward shaping (batch2, 1 Dec 2026)
+## 7. Follow-up: learning-rate decay and reward shaping (batch2)
 Three seeds each, same 20 test episodes. Details: [`RESEARCH_FINDINGS.md`](RESEARCH_FINDINGS.md), sections 2 and 6.
 
 | Setting | Steps | Reward | Fall rate |
