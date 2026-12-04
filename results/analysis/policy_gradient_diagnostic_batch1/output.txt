@@ -1,0 +1,22 @@
+# One deterministic episode per final model (development seed 20000). Run from the repository root.
+reinforce            42 std mean 0.589  |mean action|>=1:   4.3%  avg |mean| 0.31  steps 136
+reinforce            43 std mean 0.596  |mean action|>=1:  24.1%  avg |mean| 0.87  steps 125
+reinforce            44 std mean 0.602  |mean action|>=1:   0.0%  avg |mean| 0.40  steps 135
+reinforce_baseline   42 std mean 0.588  |mean action|>=1:   0.0%  avg |mean| 0.36  steps 133
+reinforce_baseline   43 std mean 0.590  |mean action|>=1:  14.7%  avg |mean| 0.48  steps 143
+reinforce_baseline   44 std mean 0.602  |mean action|>=1:   0.2%  avg |mean| 0.33  steps 134
+actor_critic         42 std mean 0.475  |mean action|>=1:  83.3%  avg |mean| 5.18  steps 38
+actor_critic         43 std mean 0.638  |mean action|>=1: 100.0%  avg |mean| 9.91  steps 218
+actor_critic         44 std mean 0.571  |mean action|>=1:  97.8%  avg |mean| 7.68  steps 279
+
+# Initial standard deviation: exp(-0.5) = 0.607
+# Training episodes (one policy update each for REINFORCE) and last-100 training reward
+reinforce 42           episodes 2772  last100 train reward 256.5
+reinforce 43           episodes 3047  last100 train reward 239.6
+reinforce 44           episodes 2714  last100 train reward 285.7
+reinforce_baseline 42  episodes 3027  last100 train reward 281.5
+reinforce_baseline 43  episodes 3081  last100 train reward 274.7
+reinforce_baseline 44  episodes 2653  last100 train reward 286.5
+actor_critic 42        episodes 2611  last100 train reward 108.7
+actor_critic 43        episodes 2557  last100 train reward 98.5
+actor_critic 44        episodes 4389  last100 train reward 342.3

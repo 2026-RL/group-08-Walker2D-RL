@@ -1,0 +1,15 @@
+{
+  "algo": "sarsa",
+  "seed": 44,
+  "run_name": "batch1_sarsa",
+  "normalize": false,
+  "timesteps_completed": 500032,
+  "training_time_sec": 132.2,
+  "training_time_note": "includes periodic evaluation; other runs may share the CPU",
+  "average_steps_per_s": 3782.4,
+  "resumes": [],
+  "final_model": "models/sarsa/batch1_sarsa/seed_44/final_model.npz",
+  "finished": "2026-12-01T03:16:52",
+  "states_visited": 1818,
+  "states_total": 3456
+}

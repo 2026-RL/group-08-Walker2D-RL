@@ -1,0 +1,13 @@
+{
+  "algo": "dqn",
+  "seed": 42,
+  "run_name": "batch2_screen_dqn_a729_norm",
+  "normalize": true,
+  "timesteps_completed": 200000,
+  "training_time_sec": 493.2,
+  "training_time_note": "includes periodic evaluation; other runs may share the CPU",
+  "average_steps_per_s": 405.5,
+  "resumes": [],
+  "final_model": "models/dqn/batch2_screen_dqn_a729_norm/seed_42/final_model.zip",
+  "finished": "2026-12-01T10:29:04"
+}

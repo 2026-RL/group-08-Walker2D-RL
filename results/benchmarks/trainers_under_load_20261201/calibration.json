@@ -1,0 +1,96 @@
+{
+  "mix": {
+    "jobs": [
+      {
+        "algo": "sac",
+        "threads": 2,
+        "steps_per_s": 54.9,
+        "step_at_end": 16561,
+        "alive": true
+      },
+      {
+        "algo": "sac",
+        "threads": 2,
+        "steps_per_s": 55.5,
+        "step_at_end": 16596,
+        "alive": true
+      },
+      {
+        "algo": "sac",
+        "threads": 2,
+        "steps_per_s": 54.9,
+        "step_at_end": 16544,
+        "alive": true
+      },
+      {
+        "algo": "ppo",
+        "threads": 1,
+        "steps_per_s": 637.9,
+        "step_at_end": 79873,
+        "alive": true
+      },
+      {
+        "algo": "actor_critic",
+        "threads": 1,
+        "steps_per_s": 275.8,
+        "step_at_end": 34540,
+        "alive": true
+      },
+      {
+        "algo": "dqn",
+        "threads": 1,
+        "steps_per_s": 390.4,
+        "step_at_end": 57121,
+        "alive": true
+      }
+    ],
+    "free_ram_gb_free_commit_gb_during_mix": "2.0 8.1"
+  },
+  "light": {
+    "jobs": [
+      {
+        "algo": "ppo",
+        "threads": 1,
+        "steps_per_s": 736.1,
+        "step_at_end": 90034,
+        "alive": true
+      },
+      {
+        "algo": "reinforce_baseline",
+        "threads": 1,
+        "steps_per_s": 2231.8,
+        "step_at_end": 274138,
+        "alive": true
+      },
+      {
+        "algo": "ddqn",
+        "threads": 1,
+        "steps_per_s": 373.5,
+        "step_at_end": 54209,
+        "alive": true
+      },
+      {
+        "algo": "q_learning",
+        "threads": 1,
+        "steps_per_s": 3601.6,
+        "step_at_end": 454447,
+        "alive": true
+      },
+      {
+        "algo": "a2c",
+        "threads": 1,
+        "steps_per_s": 653.6,
+        "step_at_end": 78755,
+        "alive": true
+      },
+      {
+        "algo": "td3",
+        "threads": 2,
+        "steps_per_s": 57.6,
+        "step_at_end": 16829,
+        "alive": true
+      }
+    ],
+    "free_ram_gb_free_commit_gb_during_mix": "2.1 8.8"
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "algo": "reinforce",
+  "seed": 42,
+  "run_name": "check",
+  "normalize": false,
+  "timesteps_completed": 150286,
+  "training_time_sec": 31.4,
+  "training_time_note": "includes periodic evaluation; other runs may share the CPU",
+  "average_steps_per_s": 4793.6,
+  "resumes": [],
+  "final_model": "models/reinforce/check/seed_42/final_model.pt",
+  "finished": "2026-12-01T00:15:09"
+}

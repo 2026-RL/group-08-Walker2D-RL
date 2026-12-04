@@ -1,0 +1,26 @@
+A. Critic check: V(s) against the discounted return actually collected
+   (5 episodes with sampled actions; explained variance 1 = perfect, <=0 = useless)
+   reinforce_baseline  42: mean V   101.1  mean return   102.0  explained variance  -0.00
+   reinforce_baseline  43: mean V   100.1  mean return   100.4  explained variance  -0.03
+   reinforce_baseline  44: mean V    99.3  mean return   102.9  explained variance  -0.02
+   actor_critic        42: mean V    14.2  mean return    37.6  explained variance   0.23
+   actor_critic        43: mean V    18.6  mean return    15.3  explained variance   0.39
+   actor_critic        44: mean V   110.2  mean return   104.0  explained variance   0.34
+B. DQN / Double DQN greedy policy (one episode)
+   dqn   42: steps   23  distinct actions   5  most used  35%  first Q 1495175.5  first-state return   -5.8
+   dqn   43: steps   75  distinct actions   9  most used  17%  first Q 739936.3  first-state return    2.3
+   dqn   44: steps   16  distinct actions   3  most used  62%  first Q 4759555.0  first-state return   -7.9
+   ddqn  42: steps  306  distinct actions  52  most used  24%  first Q   292.4  first-state return   48.4
+   ddqn  43: steps  166  distinct actions  45  most used  11%  first Q   298.7  first-state return   56.6
+   ddqn  44: steps   47  distinct actions  25  most used  11%  first Q   276.0  first-state return   26.4
+C. A2C policy (one episode)
+   a2c 42: std 0.59  mean values at/over limit  95.9%  steps 177
+   a2c 43: std 0.53  mean values at/over limit  99.7%  steps 59
+   a2c 44: std 0.51  mean values at/over limit  99.1%  steps 185
+D. Tabular coverage over all of training
+   q_learning 42: states visited 1533/3456  with >=900 visits  47  share of visits in busiest 100 states 0.94
+   q_learning 43: states visited 1525/3456  with >=900 visits  39  share of visits in busiest 100 states 0.94
+   q_learning 44: states visited 1723/3456  with >=900 visits  44  share of visits in busiest 100 states 0.92
+   sarsa      42: states visited 1568/3456  with >=900 visits  43  share of visits in busiest 100 states 0.94
+   sarsa      43: states visited 1464/3456  with >=900 visits  37  share of visits in busiest 100 states 0.95
+   sarsa      44: states visited 1818/3456  with >=900 visits  35  share of visits in busiest 100 states 0.92

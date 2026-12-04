@@ -1,0 +1,258 @@
+{
+  "updated": "2026-12-01T05:43:49",
+  "runner_pid": 11632,
+  "jobs": {
+    "sac_seed42": {
+      "state": "done",
+      "attempts": 0,
+      "first_started": "2026-12-01T00:38:12",
+      "trained": "2026-12-01T03:12:27",
+      "finished": "2026-12-01T03:12:47"
+    },
+    "sac_seed43": {
+      "state": "done",
+      "attempts": 0,
+      "first_started": "2026-12-01T00:38:12",
+      "trained": "2026-12-01T03:12:47",
+      "finished": "2026-12-01T03:13:07"
+    },
+    "sac_seed44": {
+      "state": "done",
+      "attempts": 0,
+      "first_started": "2026-12-01T00:38:12",
+      "trained": "2026-12-01T03:13:37",
+      "finished": "2026-12-01T03:13:58"
+    },
+    "ppo_seed42": {
+      "state": "done",
+      "attempts": 0,
+      "first_started": "2026-12-01T00:38:12",
+      "trained": "2026-12-01T01:05:56",
+      "finished": "2026-12-01T01:06:36"
+    },
+    "ppo_seed43": {
+      "state": "done",
+      "attempts": 0,
+      "first_started": "2026-12-01T00:38:12",
+      "trained": "2026-12-01T01:05:36",
+      "finished": "2026-12-01T01:06:16"
+    },
+    "ppo_seed44": {
+      "state": "done",
+      "attempts": 0,
+      "first_started": "2026-12-01T00:38:12",
+      "trained": "2026-12-01T01:06:06",
+      "finished": "2026-12-01T01:06:46"
+    },
+    "ppo_vecnorm_seed42": {
+      "state": "done",
+      "attempts": 0,
+      "first_started": "2026-12-01T01:06:16",
+      "trained": "2026-12-01T01:35:51",
+      "finished": "2026-12-01T01:36:21"
+    },
+    "ppo_vecnorm_seed43": {
+      "state": "done",
+      "attempts": 0,
+      "first_started": "2026-12-01T01:06:36",
+      "trained": "2026-12-01T01:36:51",
+      "finished": "2026-12-01T01:37:21"
+    },
+    "ppo_vecnorm_seed44": {
+      "state": "done",
+      "attempts": 0,
+      "first_started": "2026-12-01T01:06:46",
+      "trained": "2026-12-01T01:36:51",
+      "finished": "2026-12-01T01:37:31"
+    },
+    "reinforce_seed42": {
+      "state": "done",
+      "attempts": 0,
+      "first_started": "2026-12-01T01:36:21",
+      "trained": "2026-12-01T01:40:52",
+      "finished": "2026-12-01T01:41:02"
+    },
+    "reinforce_seed43": {
+      "state": "done",
+      "attempts": 0,
+      "first_started": "2026-12-01T01:37:21",
+      "trained": "2026-12-01T01:41:42",
+      "finished": "2026-12-01T01:41:52"
+    },
+    "reinforce_seed44": {
+      "state": "done",
+      "attempts": 0,
+      "first_started": "2026-12-01T01:37:31",
+      "trained": "2026-12-01T01:42:02",
+      "finished": "2026-12-01T01:42:12"
+    },
+    "reinforce_baseline_seed42": {
+      "state": "done",
+      "attempts": 0,
+      "first_started": "2026-12-01T01:41:02",
+      "trained": "2026-12-01T01:45:33",
+      "finished": "2026-12-01T01:45:43"
+    },
+    "reinforce_baseline_seed43": {
+      "state": "done",
+      "attempts": 0,
+      "first_started": "2026-12-01T01:41:52",
+      "trained": "2026-12-01T01:46:23",
+      "finished": "2026-12-01T01:46:33"
+    },
+    "reinforce_baseline_seed44": {
+      "state": "done",
+      "attempts": 0,
+      "first_started": "2026-12-01T01:42:12",
+      "trained": "2026-12-01T01:46:43",
+      "finished": "2026-12-01T01:46:53"
+    },
+    "actor_critic_seed42": {
+      "state": "done",
+      "attempts": 0,
+      "first_started": "2026-12-01T01:45:43",
+      "trained": "2026-12-01T02:15:37",
+      "finished": "2026-12-01T02:15:47"
+    },
+    "actor_critic_seed43": {
+      "state": "done",
+      "attempts": 0,
+      "first_started": "2026-12-01T01:46:33",
+      "trained": "2026-12-01T02:16:27",
+      "finished": "2026-12-01T02:16:37"
+    },
+    "actor_critic_seed44": {
+      "state": "done",
+      "attempts": 0,
+      "first_started": "2026-12-01T01:46:53",
+      "trained": "2026-12-01T02:16:37",
+      "finished": "2026-12-01T02:16:47"
+    },
+    "dqn_seed42": {
+      "state": "done",
+      "attempts": 0,
+      "first_started": "2026-12-01T02:15:47",
+      "trained": "2026-12-01T02:42:42",
+      "finished": "2026-12-01T02:42:52"
+    },
+    "dqn_seed43": {
+      "state": "done",
+      "attempts": 0,
+      "first_started": "2026-12-01T02:16:37",
+      "trained": "2026-12-01T02:42:22",
+      "finished": "2026-12-01T02:42:42"
+    },
+    "dqn_seed44": {
+      "state": "done",
+      "attempts": 0,
+      "first_started": "2026-12-01T02:16:47",
+      "trained": "2026-12-01T02:42:42",
+      "finished": "2026-12-01T02:42:52"
+    },
+    "ddqn_seed42": {
+      "state": "done",
+      "attempts": 0,
+      "first_started": "2026-12-01T02:42:42",
+      "trained": "2026-12-01T03:12:57",
+      "finished": "2026-12-01T03:13:07"
+    },
+    "ddqn_seed43": {
+      "state": "done",
+      "attempts": 0,
+      "first_started": "2026-12-01T02:42:52",
+      "trained": "2026-12-01T03:13:27",
+      "finished": "2026-12-01T03:13:38"
+    },
+    "ddqn_seed44": {
+      "state": "done",
+      "attempts": 0,
+      "first_started": "2026-12-01T02:42:52",
+      "trained": "2026-12-01T03:14:28",
+      "finished": "2026-12-01T03:14:38"
+    },
+    "q_learning_seed42": {
+      "state": "done",
+      "attempts": 0,
+      "first_started": "2026-12-01T03:12:47",
+      "trained": "2026-12-01T03:15:18",
+      "finished": "2026-12-01T03:15:28"
+    },
+    "q_learning_seed43": {
+      "state": "done",
+      "attempts": 0,
+      "first_started": "2026-12-01T03:13:07",
+      "trained": "2026-12-01T03:15:38",
+      "finished": "2026-12-01T03:15:48"
+    },
+    "q_learning_seed44": {
+      "state": "done",
+      "attempts": 0,
+      "first_started": "2026-12-01T03:13:07",
+      "trained": "2026-12-01T03:15:38",
+      "finished": "2026-12-01T03:15:48"
+    },
+    "sarsa_seed42": {
+      "state": "done",
+      "attempts": 0,
+      "first_started": "2026-12-01T03:13:38",
+      "trained": "2026-12-01T03:15:48",
+      "finished": "2026-12-01T03:15:58"
+    },
+    "sarsa_seed43": {
+      "state": "done",
+      "attempts": 0,
+      "first_started": "2026-12-01T03:13:58",
+      "trained": "2026-12-01T03:16:08",
+      "finished": "2026-12-01T03:16:18"
+    },
+    "sarsa_seed44": {
+      "state": "done",
+      "attempts": 0,
+      "first_started": "2026-12-01T03:14:38",
+      "trained": "2026-12-01T03:16:58",
+      "finished": "2026-12-01T03:17:08"
+    },
+    "a2c_seed42": {
+      "state": "done",
+      "attempts": 0,
+      "first_started": "2026-12-01T03:15:28",
+      "trained": "2026-12-01T03:30:18",
+      "finished": "2026-12-01T03:30:28"
+    },
+    "a2c_seed43": {
+      "state": "done",
+      "attempts": 0,
+      "first_started": "2026-12-01T03:15:48",
+      "trained": "2026-12-01T03:30:48",
+      "finished": "2026-12-01T03:30:58"
+    },
+    "a2c_seed44": {
+      "state": "done",
+      "attempts": 0,
+      "first_started": "2026-12-01T03:15:48",
+      "trained": "2026-12-01T03:30:48",
+      "finished": "2026-12-01T03:30:58"
+    },
+    "td3_seed42": {
+      "state": "done",
+      "attempts": 0,
+      "first_started": "2026-12-01T03:15:58",
+      "trained": "2026-12-01T05:43:39",
+      "finished": "2026-12-01T05:43:49"
+    },
+    "td3_seed43": {
+      "state": "done",
+      "attempts": 0,
+      "first_started": "2026-12-01T03:16:18",
+      "trained": "2026-12-01T05:42:19",
+      "finished": "2026-12-01T05:42:39"
+    },
+    "td3_seed44": {
+      "state": "done",
+      "attempts": 0,
+      "first_started": "2026-12-01T03:17:08",
+      "trained": "2026-12-01T05:43:29",
+      "finished": "2026-12-01T05:43:39"
+    }
+  }
+}

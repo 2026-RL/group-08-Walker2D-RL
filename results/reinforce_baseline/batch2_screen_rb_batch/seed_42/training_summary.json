@@ -1,0 +1,13 @@
+{
+  "algo": "reinforce_baseline",
+  "seed": 42,
+  "run_name": "batch2_screen_rb_batch",
+  "normalize": false,
+  "timesteps_completed": 501544,
+  "training_time_sec": 342.9,
+  "training_time_note": "includes periodic evaluation; other runs may share the CPU",
+  "average_steps_per_s": 1462.6,
+  "resumes": [],
+  "final_model": "models/reinforce_baseline/batch2_screen_rb_batch/seed_42/final_model.pt",
+  "finished": "2026-12-01T10:34:55"
+}

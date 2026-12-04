@@ -1,0 +1,41 @@
+{
+  "algo": "PPO",
+  "env_id": "Walker2d-v5",
+  "seed": 42,
+  "total_timesteps": 500000,
+  "device": "cpu",
+  "normalize": false,
+  "checkpoint_freq": 50000,
+  "hyperparameters": {
+    "n_steps": 2048,
+    "batch_size": 64,
+    "n_epochs": 10,
+    "learning_rate": 0.0003,
+    "gamma": 0.99,
+    "gae_lambda": 0.95,
+    "clip_range": 0.2,
+    "ent_coef": 0.0,
+    "vf_coef": 0.5,
+    "max_grad_norm": 0.5,
+    "policy_kwargs": {
+      "net_arch": {
+        "pi": [
+          64,
+          64
+        ],
+        "vf": [
+          64,
+          64
+        ]
+      },
+      "activation_fn": "Tanh"
+    }
+  },
+  "versions": {
+    "python": "3.13.2",
+    "gymnasium": "1.4.0",
+    "stable_baselines3": "2.9.2",
+    "torch": "2.11.0+cu128"
+  },
+  "started": "2026-11-30T22:43:55"
+}

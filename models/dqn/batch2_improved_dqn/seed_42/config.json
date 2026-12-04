@@ -1,0 +1,71 @@
+{
+  "algo": "dqn",
+  "env_id": "Walker2d-v5",
+  "seed": 42,
+  "run_name": "batch2_improved_dqn",
+  "total_timesteps": 500000,
+  "normalize": true,
+  "device": "cpu",
+  "variant": "dqn_a64_norm",
+  "variant_spec": {
+    "algo": "dqn",
+    "levels": [
+      -0.5,
+      0.5
+    ],
+    "normalize": true,
+    "hparams": {
+      "learning_rate": 0.0001
+    }
+  },
+  "torch_threads": 1,
+  "n_envs": 1,
+  "eval_freq": 25000,
+  "eval_episodes": 10,
+  "eval_first_seed": 20000,
+  "checkpoint_freq": 100000,
+  "recovery_freq": 25000,
+  "learner": {
+    "implementation": "Stable-Baselines3",
+    "settings_passed_to_sb3 (others are SB3 defaults)": {
+      "learning_rate": 0.0001,
+      "buffer_size": 100000,
+      "learning_starts": 10000,
+      "batch_size": 128,
+      "train_freq": 4,
+      "gradient_steps": 1,
+      "gamma": 0.99,
+      "target_update_interval": 1000,
+      "exploration_fraction": 0.2,
+      "exploration_final_eps": 0.05,
+      "policy_kwargs": {
+        "net_arch": [
+          256,
+          256
+        ]
+      }
+    },
+    "action_levels": [
+      -0.5,
+      0.5
+    ],
+    "discrete_actions": 64,
+    "n_envs": 1,
+    "normalize": true,
+    "linear_lr": false,
+    "shaping": null
+  },
+  "versions": {
+    "python": "3.13.2",
+    "gymnasium": "1.4.0",
+    "mujoco": "4.0.1",
+    "stable-baselines3": "2.9.2",
+    "torch": "2.11.0+cu128",
+    "numpy": "2.5.5"
+  },
+  "git": {
+    "commit": "3d6635e348d4791ea6646102f4d62044a78030eb",
+    "uncommitted_changes": true
+  },
+  "started": "2026-12-01T10:38:46"
+}

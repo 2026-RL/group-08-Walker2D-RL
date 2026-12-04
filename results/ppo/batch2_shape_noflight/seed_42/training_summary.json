@@ -1,0 +1,13 @@
+{
+  "algo": "ppo",
+  "seed": 42,
+  "run_name": "batch2_shape_noflight",
+  "normalize": true,
+  "timesteps_completed": 1001472,
+  "training_time_sec": 2035.8,
+  "training_time_note": "includes periodic evaluation; other runs may share the CPU",
+  "average_steps_per_s": 491.9,
+  "resumes": [],
+  "final_model": "models/ppo/batch2_shape_noflight/seed_42/final_model.zip",
+  "finished": "2026-12-01T12:04:31"
+}

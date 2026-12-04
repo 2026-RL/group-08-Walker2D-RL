@@ -1,0 +1,13 @@
+{
+  "algo": "sac",
+  "seed": 42,
+  "run_name": "batch1_sac",
+  "normalize": false,
+  "timesteps_completed": 500000,
+  "training_time_sec": 9238.4,
+  "training_time_note": "includes periodic evaluation; other runs may share the CPU",
+  "average_steps_per_s": 54.1,
+  "resumes": [],
+  "final_model": "models/sac/batch1_sac/seed_42/final_model.zip",
+  "finished": "2026-12-01T03:12:16"
+}

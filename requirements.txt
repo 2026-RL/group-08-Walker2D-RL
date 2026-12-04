@@ -1,9 +1,32 @@
-gymnasium[mujoco]>=1.0.0
-mujoco>=3.1.0
-torch>=2.2.0
-numpy>=1.24.0
-matplotlib>=3.7.0
-tensorboard>=2.15.0
-pyyaml>=6.0.1
-imageio>=2.31.0
-imageio-ffmpeg>=0.4.9
+# Versions recorded from the development environment (Windows 11, Python 3.13.2).
+#
+# Setup:
+#   python -m venv .venv
+#   .venv\Scripts\activate
+#   pip install -r requirements.txt
+#
+# GPU (optional): the development machine uses the CUDA 12.8 build of torch.
+# Install it BEFORE the command above:
+#   pip install torch==2.11.0 --index-url https://download.pytorch.org/whl/cu128
+# PPO with a small MLP was trained on CPU.
+
+# Environment
+gymnasium[mujoco]==1.4.0
+mujoco==4.0.1
+
+# Learning
+stable-baselines3==2.9.2
+torch==2.11.0
+numpy==2.5.5
+
+# Logging, analysis and plots
+tensorboard==2.21.0
+pandas==3.1.1
+matplotlib==3.11.2
+pillow==11.3.0
+pyyaml==6.0.4
+
+# Video recording (moviepy is required by gymnasium's RecordVideo)
+moviepy==2.2.1
+imageio==2.38.2
+imageio-ffmpeg==0.8.2

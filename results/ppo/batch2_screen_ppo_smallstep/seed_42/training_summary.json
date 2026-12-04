@@ -1,0 +1,13 @@
+{
+  "algo": "ppo",
+  "seed": 42,
+  "run_name": "batch2_screen_ppo_smallstep",
+  "normalize": true,
+  "timesteps_completed": 500224,
+  "training_time_sec": 985.0,
+  "training_time_note": "includes periodic evaluation; other runs may share the CPU",
+  "average_steps_per_s": 507.8,
+  "resumes": [],
+  "final_model": "models/ppo/batch2_screen_ppo_smallstep/seed_42/final_model.zip",
+  "finished": "2026-12-01T10:24:45"
+}

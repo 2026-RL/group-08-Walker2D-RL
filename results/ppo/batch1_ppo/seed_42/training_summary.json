@@ -1,0 +1,13 @@
+{
+  "algo": "ppo",
+  "seed": 42,
+  "run_name": "batch1_ppo",
+  "normalize": false,
+  "timesteps_completed": 1001472,
+  "training_time_sec": 1652.1,
+  "training_time_note": "includes periodic evaluation; other runs may share the CPU",
+  "average_steps_per_s": 606.2,
+  "resumes": [],
+  "final_model": "models/ppo/batch1_ppo/seed_42/final_model.zip",
+  "finished": "2026-12-01T01:05:50"
+}

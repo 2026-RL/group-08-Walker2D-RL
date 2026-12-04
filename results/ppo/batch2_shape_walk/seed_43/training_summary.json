@@ -1,0 +1,13 @@
+{
+  "algo": "ppo",
+  "seed": 43,
+  "run_name": "batch2_shape_walk",
+  "normalize": true,
+  "timesteps_completed": 1001472,
+  "training_time_sec": 1479.5,
+  "training_time_note": "includes periodic evaluation; other runs may share the CPU",
+  "average_steps_per_s": 676.9,
+  "resumes": [],
+  "final_model": "models/ppo/batch2_shape_walk/seed_43/final_model.zip",
+  "finished": "2026-12-01T12:28:44"
+}

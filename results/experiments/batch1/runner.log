@@ -1,0 +1,196 @@
+2026-12-01T00:38:12  runner started (pid 11632), 36 jobs, 6 slots
+2026-12-01T00:38:12  start train sac_seed42 (pid 2212)
+2026-12-01T00:38:12  start train sac_seed43 (pid 2792)
+2026-12-01T00:38:12  start train sac_seed44 (pid 14948)
+2026-12-01T00:38:12  start train ppo_seed42 (pid 24496)
+2026-12-01T00:38:12  start train ppo_seed43 (pid 23480)
+2026-12-01T00:38:12  start train ppo_seed44 (pid 21756)
+2026-12-01T01:05:36  trained     ppo_seed43
+2026-12-01T01:05:36  start eval  ppo_seed43 (pid 4692)
+2026-12-01T01:05:56  trained     ppo_seed42
+2026-12-01T01:05:56  evaluated   ppo_seed43
+2026-12-01T01:05:56  start eval  ppo_seed42 (pid 20032)
+2026-12-01T01:05:56  start eval  ppo_seed43 (pid 16648)
+2026-12-01T01:06:06  trained     ppo_seed44
+2026-12-01T01:06:06  start eval  ppo_seed44 (pid 7000)
+2026-12-01T01:06:16  evaluated   ppo_seed42
+2026-12-01T01:06:16  evaluated   ppo_seed43
+2026-12-01T01:06:16  start eval  ppo_seed42 (pid 15572)
+2026-12-01T01:06:16  done        ppo_seed43
+2026-12-01T01:06:16  start train ppo_vecnorm_seed42 (pid 23232)
+2026-12-01T01:06:26  evaluated   ppo_seed44
+2026-12-01T01:06:26  start eval  ppo_seed44 (pid 18092)
+2026-12-01T01:06:36  evaluated   ppo_seed42
+2026-12-01T01:06:36  done        ppo_seed42
+2026-12-01T01:06:36  start train ppo_vecnorm_seed43 (pid 13448)
+2026-12-01T01:06:46  evaluated   ppo_seed44
+2026-12-01T01:06:46  done        ppo_seed44
+2026-12-01T01:06:46  start train ppo_vecnorm_seed44 (pid 11760)
+2026-12-01T01:35:51  trained     ppo_vecnorm_seed42
+2026-12-01T01:35:51  start eval  ppo_vecnorm_seed42 (pid 25464)
+2026-12-01T01:36:11  evaluated   ppo_vecnorm_seed42
+2026-12-01T01:36:11  start eval  ppo_vecnorm_seed42 (pid 21416)
+2026-12-01T01:36:21  evaluated   ppo_vecnorm_seed42
+2026-12-01T01:36:21  done        ppo_vecnorm_seed42
+2026-12-01T01:36:21  start train reinforce_seed42 (pid 4064)
+2026-12-01T01:36:51  trained     ppo_vecnorm_seed43
+2026-12-01T01:36:51  trained     ppo_vecnorm_seed44
+2026-12-01T01:36:51  start eval  ppo_vecnorm_seed43 (pid 23004)
+2026-12-01T01:36:51  start eval  ppo_vecnorm_seed44 (pid 24820)
+2026-12-01T01:37:11  evaluated   ppo_vecnorm_seed43
+2026-12-01T01:37:11  evaluated   ppo_vecnorm_seed44
+2026-12-01T01:37:11  start eval  ppo_vecnorm_seed43 (pid 18672)
+2026-12-01T01:37:11  start eval  ppo_vecnorm_seed44 (pid 20640)
+2026-12-01T01:37:21  evaluated   ppo_vecnorm_seed43
+2026-12-01T01:37:21  done        ppo_vecnorm_seed43
+2026-12-01T01:37:21  start train reinforce_seed43 (pid 11468)
+2026-12-01T01:37:31  evaluated   ppo_vecnorm_seed44
+2026-12-01T01:37:31  done        ppo_vecnorm_seed44
+2026-12-01T01:37:31  start train reinforce_seed44 (pid 20360)
+2026-12-01T01:40:52  trained     reinforce_seed42
+2026-12-01T01:40:52  start eval  reinforce_seed42 (pid 25356)
+2026-12-01T01:41:02  evaluated   reinforce_seed42
+2026-12-01T01:41:02  done        reinforce_seed42
+2026-12-01T01:41:02  start train reinforce_baseline_seed42 (pid 23664)
+2026-12-01T01:41:42  trained     reinforce_seed43
+2026-12-01T01:41:42  start eval  reinforce_seed43 (pid 22336)
+2026-12-01T01:41:52  evaluated   reinforce_seed43
+2026-12-01T01:41:52  done        reinforce_seed43
+2026-12-01T01:41:52  start train reinforce_baseline_seed43 (pid 20064)
+2026-12-01T01:42:02  trained     reinforce_seed44
+2026-12-01T01:42:02  start eval  reinforce_seed44 (pid 20724)
+2026-12-01T01:42:12  evaluated   reinforce_seed44
+2026-12-01T01:42:12  done        reinforce_seed44
+2026-12-01T01:42:12  start train reinforce_baseline_seed44 (pid 24640)
+2026-12-01T01:45:33  trained     reinforce_baseline_seed42
+2026-12-01T01:45:33  start eval  reinforce_baseline_seed42 (pid 22964)
+2026-12-01T01:45:43  evaluated   reinforce_baseline_seed42
+2026-12-01T01:45:43  done        reinforce_baseline_seed42
+2026-12-01T01:45:43  start train actor_critic_seed42 (pid 4328)
+2026-12-01T01:46:23  trained     reinforce_baseline_seed43
+2026-12-01T01:46:23  start eval  reinforce_baseline_seed43 (pid 9456)
+2026-12-01T01:46:33  evaluated   reinforce_baseline_seed43
+2026-12-01T01:46:33  done        reinforce_baseline_seed43
+2026-12-01T01:46:33  start train actor_critic_seed43 (pid 24900)
+2026-12-01T01:46:43  trained     reinforce_baseline_seed44
+2026-12-01T01:46:43  start eval  reinforce_baseline_seed44 (pid 16064)
+2026-12-01T01:46:53  evaluated   reinforce_baseline_seed44
+2026-12-01T01:46:53  done        reinforce_baseline_seed44
+2026-12-01T01:46:53  start train actor_critic_seed44 (pid 25344)
+2026-12-01T02:15:37  trained     actor_critic_seed42
+2026-12-01T02:15:37  start eval  actor_critic_seed42 (pid 14064)
+2026-12-01T02:15:47  evaluated   actor_critic_seed42
+2026-12-01T02:15:47  done        actor_critic_seed42
+2026-12-01T02:15:47  start train dqn_seed42 (pid 24124)
+2026-12-01T02:16:27  trained     actor_critic_seed43
+2026-12-01T02:16:27  start eval  actor_critic_seed43 (pid 11912)
+2026-12-01T02:16:37  trained     actor_critic_seed44
+2026-12-01T02:16:37  evaluated   actor_critic_seed43
+2026-12-01T02:16:37  done        actor_critic_seed43
+2026-12-01T02:16:37  start eval  actor_critic_seed44 (pid 23264)
+2026-12-01T02:16:37  start train dqn_seed43 (pid 14012)
+2026-12-01T02:16:47  evaluated   actor_critic_seed44
+2026-12-01T02:16:47  done        actor_critic_seed44
+2026-12-01T02:16:47  start train dqn_seed44 (pid 24304)
+2026-12-01T02:42:22  trained     dqn_seed43
+2026-12-01T02:42:22  start eval  dqn_seed43 (pid 21548)
+2026-12-01T02:42:42  trained     dqn_seed42
+2026-12-01T02:42:42  trained     dqn_seed44
+2026-12-01T02:42:42  evaluated   dqn_seed43
+2026-12-01T02:42:42  start eval  dqn_seed42 (pid 15480)
+2026-12-01T02:42:42  done        dqn_seed43
+2026-12-01T02:42:42  start eval  dqn_seed44 (pid 25120)
+2026-12-01T02:42:42  start train ddqn_seed42 (pid 22904)
+2026-12-01T02:42:52  evaluated   dqn_seed42
+2026-12-01T02:42:52  evaluated   dqn_seed44
+2026-12-01T02:42:52  done        dqn_seed42
+2026-12-01T02:42:52  done        dqn_seed44
+2026-12-01T02:42:52  start train ddqn_seed43 (pid 5744)
+2026-12-01T02:42:52  start train ddqn_seed44 (pid 14664)
+2026-12-01T03:12:27  trained     sac_seed42
+2026-12-01T03:12:27  start eval  sac_seed42 (pid 8208)
+2026-12-01T03:12:47  trained     sac_seed43
+2026-12-01T03:12:47  evaluated   sac_seed42
+2026-12-01T03:12:47  done        sac_seed42
+2026-12-01T03:12:47  start eval  sac_seed43 (pid 25344)
+2026-12-01T03:12:47  start train q_learning_seed42 (pid 23728)
+2026-12-01T03:12:57  trained     ddqn_seed42
+2026-12-01T03:12:57  start eval  ddqn_seed42 (pid 4824)
+2026-12-01T03:13:07  evaluated   sac_seed43
+2026-12-01T03:13:07  evaluated   ddqn_seed42
+2026-12-01T03:13:07  done        sac_seed43
+2026-12-01T03:13:07  done        ddqn_seed42
+2026-12-01T03:13:07  start train q_learning_seed43 (pid 17284)
+2026-12-01T03:13:07  start train q_learning_seed44 (pid 24408)
+2026-12-01T03:13:27  trained     ddqn_seed43
+2026-12-01T03:13:27  start eval  ddqn_seed43 (pid 25092)
+2026-12-01T03:13:37  trained     sac_seed44
+2026-12-01T03:13:38  evaluated   ddqn_seed43
+2026-12-01T03:13:38  start eval  sac_seed44 (pid 17176)
+2026-12-01T03:13:38  done        ddqn_seed43
+2026-12-01T03:13:38  start train sarsa_seed42 (pid 15460)
+2026-12-01T03:13:58  evaluated   sac_seed44
+2026-12-01T03:13:58  done        sac_seed44
+2026-12-01T03:13:58  start train sarsa_seed43 (pid 22676)
+2026-12-01T03:14:28  trained     ddqn_seed44
+2026-12-01T03:14:28  start eval  ddqn_seed44 (pid 14892)
+2026-12-01T03:14:38  evaluated   ddqn_seed44
+2026-12-01T03:14:38  done        ddqn_seed44
+2026-12-01T03:14:38  start train sarsa_seed44 (pid 260)
+2026-12-01T03:15:18  trained     q_learning_seed42
+2026-12-01T03:15:18  start eval  q_learning_seed42 (pid 24972)
+2026-12-01T03:15:28  evaluated   q_learning_seed42
+2026-12-01T03:15:28  done        q_learning_seed42
+2026-12-01T03:15:28  start train a2c_seed42 (pid 19348)
+2026-12-01T03:15:38  trained     q_learning_seed43
+2026-12-01T03:15:38  trained     q_learning_seed44
+2026-12-01T03:15:38  start eval  q_learning_seed43 (pid 12040)
+2026-12-01T03:15:38  start eval  q_learning_seed44 (pid 3348)
+2026-12-01T03:15:48  trained     sarsa_seed42
+2026-12-01T03:15:48  evaluated   q_learning_seed43
+2026-12-01T03:15:48  evaluated   q_learning_seed44
+2026-12-01T03:15:48  done        q_learning_seed43
+2026-12-01T03:15:48  done        q_learning_seed44
+2026-12-01T03:15:48  start eval  sarsa_seed42 (pid 6844)
+2026-12-01T03:15:48  start train a2c_seed43 (pid 5284)
+2026-12-01T03:15:48  start train a2c_seed44 (pid 12924)
+2026-12-01T03:15:58  evaluated   sarsa_seed42
+2026-12-01T03:15:58  done        sarsa_seed42
+2026-12-01T03:15:58  start train td3_seed42 (pid 17244)
+2026-12-01T03:16:08  trained     sarsa_seed43
+2026-12-01T03:16:08  start eval  sarsa_seed43 (pid 14884)
+2026-12-01T03:16:18  evaluated   sarsa_seed43
+2026-12-01T03:16:18  done        sarsa_seed43
+2026-12-01T03:16:18  start train td3_seed43 (pid 10736)
+2026-12-01T03:16:58  trained     sarsa_seed44
+2026-12-01T03:16:58  start eval  sarsa_seed44 (pid 9500)
+2026-12-01T03:17:08  evaluated   sarsa_seed44
+2026-12-01T03:17:08  done        sarsa_seed44
+2026-12-01T03:17:08  start train td3_seed44 (pid 13744)
+2026-12-01T03:17:16  summary written: core_20261201_031708
+2026-12-01T03:30:18  trained     a2c_seed42
+2026-12-01T03:30:18  start eval  a2c_seed42 (pid 9420)
+2026-12-01T03:30:28  evaluated   a2c_seed42
+2026-12-01T03:30:28  done        a2c_seed42
+2026-12-01T03:30:48  trained     a2c_seed43
+2026-12-01T03:30:48  trained     a2c_seed44
+2026-12-01T03:30:48  start eval  a2c_seed43 (pid 21884)
+2026-12-01T03:30:48  start eval  a2c_seed44 (pid 22592)
+2026-12-01T03:30:58  evaluated   a2c_seed43
+2026-12-01T03:30:58  evaluated   a2c_seed44
+2026-12-01T03:30:58  done        a2c_seed43
+2026-12-01T03:30:58  done        a2c_seed44
+2026-12-01T05:42:19  trained     td3_seed43
+2026-12-01T05:42:19  start eval  td3_seed43 (pid 11820)
+2026-12-01T05:42:39  evaluated   td3_seed43
+2026-12-01T05:42:39  done        td3_seed43
+2026-12-01T05:43:29  trained     td3_seed44
+2026-12-01T05:43:29  start eval  td3_seed44 (pid 352)
+2026-12-01T05:43:39  trained     td3_seed42
+2026-12-01T05:43:39  evaluated   td3_seed44
+2026-12-01T05:43:39  start eval  td3_seed42 (pid 25436)
+2026-12-01T05:43:39  done        td3_seed44
+2026-12-01T05:43:49  evaluated   td3_seed42
+2026-12-01T05:43:49  done        td3_seed42
+2026-12-01T05:43:53  summary written: final_20261201_054349
+2026-12-01T05:43:53  batch finished: 36 done, 0 failed, 0 skipped

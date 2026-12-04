@@ -1,0 +1,161 @@
+{
+  "video": "media/failure_cases.mp4",
+  "env_id": "Walker2d-v5",
+  "resolution": [
+    1440,
+    720
+  ],
+  "playback_speed": 0.5,
+  "fps": 31.25,
+  "frames": 1644,
+  "duration_s": 52.608,
+  "title_card": [
+    "Failure cases and reward-specification gaps",
+    "Falls, and behaviour the reward does not rule out.",
+    "Chosen on purpose to show problems. 0.5x speed."
+  ],
+  "episodes": [
+    {
+      "title": "Failure: original PPO collapses",
+      "note": "shortest fall of 20 test episodes",
+      "reset_seed": 10005,
+      "reward": 648.5436485221236,
+      "length": 226,
+      "distance_m": 3.396373262633642,
+      "fell": 1,
+      "fall_cause": "height_low",
+      "matches_saved_evaluation": true,
+      "flight_fraction": 0.3938053097345133,
+      "alternation_fraction": 0.5714285714285714,
+      "walking_like": 0,
+      "model": {
+        "checkpoint": "models/ppo/seed_42/ppo_walker2d_final.zip",
+        "checkpoint_sha256": "5bfdd231a09e13c94d91784c210ce030010523df4255b0da5fc1901270f4e783",
+        "batch": "original",
+        "group": "ppo",
+        "seed": 42,
+        "training_timesteps": 501760
+      }
+    },
+    {
+      "title": "Failure: SAC median seed still falls",
+      "note": "shortest fall of 20",
+      "reset_seed": 10001,
+      "reward": 833.1950376708644,
+      "length": 243,
+      "distance_m": 4.73602708468745,
+      "fell": 1,
+      "fall_cause": "height_low",
+      "matches_saved_evaluation": true,
+      "flight_fraction": 0.5185185185185185,
+      "alternation_fraction": 0.8333333333333334,
+      "walking_like": 0,
+      "model": {
+        "checkpoint": "models/sac/batch1_sac/seed_44/final_model.zip",
+        "checkpoint_sha256": "ad47dbb071b34e63a649e0de2ba250967248198ac15faff7d1c2d726bb90d0a3",
+        "batch": "batch1",
+        "group": "sac",
+        "seed": 44,
+        "training_timesteps": 500000
+      }
+    },
+    {
+      "title": "Failure: improved PPO, weakest seed",
+      "note": "shortest fall of 20",
+      "reset_seed": 10003,
+      "reward": 953.0846069295275,
+      "length": 275,
+      "distance_m": 5.4405223160057075,
+      "fell": 1,
+      "fall_cause": "height_low",
+      "matches_saved_evaluation": true,
+      "flight_fraction": 0.6509090909090909,
+      "alternation_fraction": 0.7,
+      "walking_like": 0,
+      "model": {
+        "checkpoint": "models/ppo/batch2_improved_ppo/seed_44/final_model.zip",
+        "checkpoint_sha256": "dffcb89d4e3295c266bd6a7fac42f4f9225a7c13e1b77ef7702b3b08e1ab0b57",
+        "batch": "batch2",
+        "group": "improved_ppo",
+        "seed": 44,
+        "training_timesteps": 501760
+      }
+    },
+    {
+      "title": "Failure: Double DQN, 1-step targets",
+      "note": "shortest fall of 20",
+      "reset_seed": 10009,
+      "reward": 129.18393830332784,
+      "length": 109,
+      "distance_m": 0.1707795064379926,
+      "fell": 1,
+      "fall_cause": "height_low",
+      "matches_saved_evaluation": true,
+      "flight_fraction": 0.3669724770642202,
+      "alternation_fraction": 0.5,
+      "walking_like": 0,
+      "model": {
+        "checkpoint": "models/ddqn/batch2_improved_ddqn/seed_42/final_model.zip",
+        "checkpoint_sha256": "74d3e69047504f23362bef51860c32d3adc5a8fce06df6fec1bfecada15d6547",
+        "batch": "batch2",
+        "group": "improved_ddqn",
+        "seed": 42,
+        "training_timesteps": 500000
+      }
+    },
+    {
+      "title": "Reward gap: TD3 hops",
+      "note": "high reward, mostly airborne",
+      "reset_seed": 10000,
+      "reward": 4117.5092795592755,
+      "length": 1000,
+      "distance_m": 24.969365982273324,
+      "fell": 0,
+      "fall_cause": "",
+      "matches_saved_evaluation": true,
+      "flight_fraction": 0.754,
+      "alternation_fraction": 0.7142857142857143,
+      "walking_like": 0,
+      "model": {
+        "checkpoint": "models/td3/batch1_td3/seed_44/final_model.zip",
+        "checkpoint_sha256": "dcb68b0343964094926189bf9b3b6424ed6f1e2dbcd3b6f37abd03034c4f3cb2",
+        "batch": "batch1",
+        "group": "td3",
+        "seed": 44,
+        "training_timesteps": 500000
+      }
+    },
+    {
+      "title": "Probe: healthy reward tripled",
+      "note": "training reward changed; scored as original",
+      "reset_seed": 10000,
+      "reward": 3101.019755599192,
+      "length": 693,
+      "distance_m": 19.290564695005653,
+      "fell": 1,
+      "fall_cause": "height_low",
+      "matches_saved_evaluation": true,
+      "flight_fraction": 0.5021645021645021,
+      "alternation_fraction": 0.7647058823529411,
+      "walking_like": 0,
+      "model": {
+        "checkpoint": "models/ppo/batch2_shape_probe_healthy3/seed_42/final_model.zip",
+        "checkpoint_sha256": "4b5c0d589734459a0b1db860a42a8b6524b87edcc48f8c77048f81e491ecaedd",
+        "batch": "batch2",
+        "group": "shape_probe_healthy3",
+        "seed": 42,
+        "training_timesteps": 1001472
+      }
+    }
+  ],
+  "selection": "failures are deliberately selected (shortest falls)",
+  "versions": {
+    "python": "3.13.2",
+    "gymnasium": "1.4.0",
+    "mujoco": "4.0.1",
+    "stable-baselines3": "2.9.2",
+    "torch": "2.11.0+cu128",
+    "numpy": "2.5.5"
+  },
+  "created": "2026-12-01T13:59:13"
+}

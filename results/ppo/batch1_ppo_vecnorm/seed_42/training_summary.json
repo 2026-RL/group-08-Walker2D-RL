@@ -1,0 +1,13 @@
+{
+  "algo": "ppo",
+  "seed": 42,
+  "run_name": "batch1_ppo_vecnorm",
+  "normalize": true,
+  "timesteps_completed": 1001472,
+  "training_time_sec": 1763.2,
+  "training_time_note": "includes periodic evaluation; other runs may share the CPU",
+  "average_steps_per_s": 568.0,
+  "resumes": [],
+  "final_model": "models/ppo/batch1_ppo_vecnorm/seed_42/final_model.zip",
+  "finished": "2026-12-01T01:35:45"
+}

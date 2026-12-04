@@ -1,0 +1,13 @@
+{
+  "algo": "a2c",
+  "seed": 44,
+  "run_name": "batch1_a2c",
+  "normalize": false,
+  "timesteps_completed": 500000,
+  "training_time_sec": 889.1,
+  "training_time_note": "includes periodic evaluation; other runs may share the CPU",
+  "average_steps_per_s": 562.4,
+  "resumes": [],
+  "final_model": "models/a2c/batch1_a2c/seed_44/final_model.zip",
+  "finished": "2026-12-01T03:30:41"
+}

@@ -1,0 +1,808 @@
+{
+ "jobs": [
+  {
+   "group": "screen_ppo_decay",
+   "algo": "ppo",
+   "variant": "ppo_decay",
+   "seeds": [
+    42
+   ],
+   "timesteps": 500000,
+   "sps": 500,
+   "priority": 0,
+   "test_eval": false,
+   "extra": [
+    "--recovery-freq",
+    "1000000000",
+    "--checkpoint-freq",
+    "1000000000"
+   ]
+  },
+  {
+   "group": "screen_ppo_8env",
+   "algo": "ppo",
+   "variant": "ppo_8env",
+   "seeds": [
+    42
+   ],
+   "timesteps": 500000,
+   "sps": 500,
+   "priority": 0,
+   "test_eval": false,
+   "extra": [
+    "--recovery-freq",
+    "1000000000",
+    "--checkpoint-freq",
+    "1000000000"
+   ]
+  },
+  {
+   "group": "screen_ppo_smallstep",
+   "algo": "ppo",
+   "variant": "ppo_smallstep",
+   "seeds": [
+    42
+   ],
+   "timesteps": 500000,
+   "sps": 500,
+   "priority": 0,
+   "test_eval": false,
+   "extra": [
+    "--recovery-freq",
+    "1000000000",
+    "--checkpoint-freq",
+    "1000000000"
+   ]
+  },
+  {
+   "group": "screen_ppo_gamma995",
+   "algo": "ppo",
+   "variant": "ppo_gamma995",
+   "seeds": [
+    42
+   ],
+   "timesteps": 500000,
+   "sps": 500,
+   "priority": 0,
+   "test_eval": false,
+   "extra": [
+    "--recovery-freq",
+    "1000000000",
+    "--checkpoint-freq",
+    "1000000000"
+   ]
+  },
+  {
+   "group": "screen_ppo_lowstd",
+   "algo": "ppo",
+   "variant": "ppo_lowstd",
+   "seeds": [
+    42
+   ],
+   "timesteps": 500000,
+   "sps": 500,
+   "priority": 0,
+   "test_eval": false,
+   "extra": [
+    "--recovery-freq",
+    "1000000000",
+    "--checkpoint-freq",
+    "1000000000"
+   ]
+  },
+  {
+   "group": "screen_ddqn_a64_norm",
+   "algo": "ddqn",
+   "variant": "ddqn_a64_norm",
+   "seeds": [
+    42
+   ],
+   "timesteps": 200000,
+   "sps": 300,
+   "priority": 1,
+   "test_eval": false,
+   "extra": [
+    "--recovery-freq",
+    "1000000000",
+    "--checkpoint-freq",
+    "1000000000"
+   ]
+  },
+  {
+   "group": "screen_dqn_a64_norm",
+   "algo": "dqn",
+   "variant": "dqn_a64_norm",
+   "seeds": [
+    42
+   ],
+   "timesteps": 200000,
+   "sps": 300,
+   "priority": 1,
+   "test_eval": false,
+   "extra": [
+    "--recovery-freq",
+    "1000000000",
+    "--checkpoint-freq",
+    "1000000000"
+   ]
+  },
+  {
+   "group": "screen_ddqn_a64",
+   "algo": "ddqn",
+   "variant": "ddqn_a64",
+   "seeds": [
+    42
+   ],
+   "timesteps": 200000,
+   "sps": 300,
+   "priority": 1,
+   "test_eval": false,
+   "extra": [
+    "--recovery-freq",
+    "1000000000",
+    "--checkpoint-freq",
+    "1000000000"
+   ]
+  },
+  {
+   "group": "screen_dqn_a64",
+   "algo": "dqn",
+   "variant": "dqn_a64",
+   "seeds": [
+    42
+   ],
+   "timesteps": 200000,
+   "sps": 300,
+   "priority": 1,
+   "test_eval": false,
+   "extra": [
+    "--recovery-freq",
+    "1000000000",
+    "--checkpoint-freq",
+    "1000000000"
+   ]
+  },
+  {
+   "group": "screen_ddqn_a729_norm",
+   "algo": "ddqn",
+   "variant": "ddqn_a729_norm",
+   "seeds": [
+    42
+   ],
+   "timesteps": 200000,
+   "sps": 300,
+   "priority": 1,
+   "test_eval": false,
+   "extra": [
+    "--recovery-freq",
+    "1000000000",
+    "--checkpoint-freq",
+    "1000000000"
+   ]
+  },
+  {
+   "group": "screen_dqn_a729_norm",
+   "algo": "dqn",
+   "variant": "dqn_a729_norm",
+   "seeds": [
+    42
+   ],
+   "timesteps": 200000,
+   "sps": 300,
+   "priority": 1,
+   "test_eval": false,
+   "extra": [
+    "--recovery-freq",
+    "1000000000",
+    "--checkpoint-freq",
+    "1000000000"
+   ]
+  },
+  {
+   "group": "screen_ac_bounded",
+   "algo": "actor_critic",
+   "variant": "ac_bounded",
+   "seeds": [
+    42
+   ],
+   "timesteps": 200000,
+   "sps": 270,
+   "priority": 2,
+   "test_eval": false,
+   "extra": [
+    "--recovery-freq",
+    "1000000000",
+    "--checkpoint-freq",
+    "1000000000"
+   ]
+  },
+  {
+   "group": "screen_ac_bounded_slow",
+   "algo": "actor_critic",
+   "variant": "ac_bounded_slow",
+   "seeds": [
+    42
+   ],
+   "timesteps": 200000,
+   "sps": 270,
+   "priority": 2,
+   "test_eval": false,
+   "extra": [
+    "--recovery-freq",
+    "1000000000",
+    "--checkpoint-freq",
+    "1000000000"
+   ]
+  },
+  {
+   "group": "screen_ac_scaled",
+   "algo": "actor_critic",
+   "variant": "ac_scaled",
+   "seeds": [
+    42
+   ],
+   "timesteps": 200000,
+   "sps": 270,
+   "priority": 2,
+   "test_eval": false,
+   "extra": [
+    "--recovery-freq",
+    "1000000000",
+    "--checkpoint-freq",
+    "1000000000"
+   ]
+  },
+  {
+   "group": "screen_a2c_norm8",
+   "algo": "a2c",
+   "variant": "a2c_norm8",
+   "seeds": [
+    42
+   ],
+   "timesteps": 500000,
+   "sps": 1000,
+   "priority": 3,
+   "test_eval": false,
+   "extra": [
+    "--recovery-freq",
+    "1000000000",
+    "--checkpoint-freq",
+    "1000000000"
+   ]
+  },
+  {
+   "group": "screen_a2c_smallstd",
+   "algo": "a2c",
+   "variant": "a2c_smallstd",
+   "seeds": [
+    42
+   ],
+   "timesteps": 500000,
+   "sps": 1000,
+   "priority": 3,
+   "test_eval": false,
+   "extra": [
+    "--recovery-freq",
+    "1000000000",
+    "--checkpoint-freq",
+    "1000000000"
+   ]
+  },
+  {
+   "group": "screen_a2c_long_rollout",
+   "algo": "a2c",
+   "variant": "a2c_long_rollout",
+   "seeds": [
+    42
+   ],
+   "timesteps": 500000,
+   "sps": 1000,
+   "priority": 3,
+   "test_eval": false,
+   "extra": [
+    "--recovery-freq",
+    "1000000000",
+    "--checkpoint-freq",
+    "1000000000"
+   ]
+  },
+  {
+   "group": "screen_rb_batch",
+   "algo": "reinforce_baseline",
+   "variant": "rb_batch",
+   "seeds": [
+    42
+   ],
+   "timesteps": 500000,
+   "sps": 1500,
+   "priority": 4,
+   "test_eval": false,
+   "extra": [
+    "--recovery-freq",
+    "1000000000",
+    "--checkpoint-freq",
+    "1000000000"
+   ]
+  },
+  {
+   "group": "screen_rb_batch_nodisc",
+   "algo": "reinforce_baseline",
+   "variant": "rb_batch_nodisc",
+   "seeds": [
+    42
+   ],
+   "timesteps": 500000,
+   "sps": 1500,
+   "priority": 4,
+   "test_eval": false,
+   "extra": [
+    "--recovery-freq",
+    "1000000000",
+    "--checkpoint-freq",
+    "1000000000"
+   ]
+  },
+  {
+   "group": "screen_rb_batch_small",
+   "algo": "reinforce_baseline",
+   "variant": "rb_batch_small",
+   "seeds": [
+    42
+   ],
+   "timesteps": 500000,
+   "sps": 1500,
+   "priority": 4,
+   "test_eval": false,
+   "extra": [
+    "--recovery-freq",
+    "1000000000",
+    "--checkpoint-freq",
+    "1000000000"
+   ]
+  },
+  {
+   "group": "screen_rb_critic",
+   "algo": "reinforce_baseline",
+   "variant": "rb_critic",
+   "seeds": [
+    42
+   ],
+   "timesteps": 500000,
+   "sps": 1500,
+   "priority": 4,
+   "test_eval": false,
+   "extra": [
+    "--recovery-freq",
+    "1000000000",
+    "--checkpoint-freq",
+    "1000000000"
+   ]
+  },
+  {
+   "group": "screen_r_batch",
+   "algo": "reinforce",
+   "variant": "r_batch",
+   "seeds": [
+    42
+   ],
+   "timesteps": 500000,
+   "sps": 1500,
+   "priority": 4,
+   "test_eval": false,
+   "extra": [
+    "--recovery-freq",
+    "1000000000",
+    "--checkpoint-freq",
+    "1000000000"
+   ]
+  },
+  {
+   "group": "screen_r_batch_nodisc",
+   "algo": "reinforce",
+   "variant": "r_batch_nodisc",
+   "seeds": [
+    42
+   ],
+   "timesteps": 500000,
+   "sps": 1500,
+   "priority": 4,
+   "test_eval": false,
+   "extra": [
+    "--recovery-freq",
+    "1000000000",
+    "--checkpoint-freq",
+    "1000000000"
+   ]
+  },
+  {
+   "group": "screen_q_long",
+   "algo": "q_learning",
+   "variant": "q_long",
+   "seeds": [
+    42
+   ],
+   "timesteps": 2000000,
+   "sps": 3000,
+   "priority": 5,
+   "test_eval": false,
+   "extra": [
+    "--recovery-freq",
+    "1000000000",
+    "--checkpoint-freq",
+    "1000000000"
+   ]
+  },
+  {
+   "group": "screen_q_visit",
+   "algo": "q_learning",
+   "variant": "q_visit",
+   "seeds": [
+    42
+   ],
+   "timesteps": 2000000,
+   "sps": 3000,
+   "priority": 5,
+   "test_eval": false,
+   "extra": [
+    "--recovery-freq",
+    "1000000000",
+    "--checkpoint-freq",
+    "1000000000"
+   ]
+  },
+  {
+   "group": "screen_sarsa_long",
+   "algo": "sarsa",
+   "variant": "sarsa_long",
+   "seeds": [
+    42
+   ],
+   "timesteps": 2000000,
+   "sps": 3000,
+   "priority": 5,
+   "test_eval": false,
+   "extra": [
+    "--recovery-freq",
+    "1000000000",
+    "--checkpoint-freq",
+    "1000000000"
+   ]
+  },
+  {
+   "group": "screen_sarsa_visit",
+   "algo": "sarsa",
+   "variant": "sarsa_visit",
+   "seeds": [
+    42
+   ],
+   "timesteps": 2000000,
+   "sps": 3000,
+   "priority": 5,
+   "test_eval": false,
+   "extra": [
+    "--recovery-freq",
+    "1000000000",
+    "--checkpoint-freq",
+    "1000000000"
+   ]
+  },
+  {
+   "group": "improved_ppo",
+   "algo": "ppo",
+   "variant": "ppo_decay",
+   "seeds": [
+    42,
+    43,
+    44
+   ],
+   "timesteps": 500000,
+   "sps": 650,
+   "priority": 4.1,
+   "test_eval": true
+  },
+  {
+   "group": "improved_ddqn",
+   "algo": "ddqn",
+   "variant": "ddqn_a64_norm",
+   "seeds": [
+    42,
+    43,
+    44
+   ],
+   "timesteps": 500000,
+   "sps": 500,
+   "priority": 4.2,
+   "test_eval": true
+  },
+  {
+   "group": "improved_dqn",
+   "algo": "dqn",
+   "variant": "dqn_a64_norm",
+   "seeds": [
+    42,
+    43,
+    44
+   ],
+   "timesteps": 500000,
+   "sps": 500,
+   "priority": 4.2,
+   "test_eval": true
+  },
+  {
+   "group": "shape_none",
+   "algo": "ppo",
+   "variant": "ppo_decay",
+   "seeds": [
+    42,
+    43,
+    44
+   ],
+   "timesteps": 1000000,
+   "sps": 650,
+   "priority": 4.3,
+   "test_eval": true
+  },
+  {
+   "group": "shape_effort",
+   "algo": "ppo",
+   "variant": "shape_effort",
+   "seeds": [
+    42,
+    43,
+    44
+   ],
+   "timesteps": 1000000,
+   "sps": 600,
+   "priority": 4.3,
+   "test_eval": true
+  },
+  {
+   "group": "shape_noflight",
+   "algo": "ppo",
+   "variant": "shape_noflight",
+   "seeds": [
+    42,
+    43,
+    44
+   ],
+   "timesteps": 1000000,
+   "sps": 600,
+   "priority": 4.3,
+   "test_eval": true
+  },
+  {
+   "group": "shape_walk",
+   "algo": "ppo",
+   "variant": "shape_walk",
+   "seeds": [
+    42,
+    43,
+    44
+   ],
+   "timesteps": 1000000,
+   "sps": 600,
+   "priority": 4.3,
+   "test_eval": true
+  },
+  {
+   "group": "shape_probe_healthy3",
+   "algo": "ppo",
+   "variant": "probe_healthy3",
+   "seeds": [
+    42,
+    43,
+    44
+   ],
+   "timesteps": 1000000,
+   "sps": 600,
+   "priority": 4.4,
+   "test_eval": true
+  },
+  {
+   "group": "improved_a2c",
+   "algo": "a2c",
+   "variant": "a2c_norm8",
+   "seeds": [
+    42,
+    43,
+    44
+   ],
+   "timesteps": 500000,
+   "sps": 1500,
+   "priority": 4.15,
+   "test_eval": true
+  },
+  {
+   "group": "improved_actor_critic",
+   "algo": "actor_critic",
+   "variant": "ac_bounded",
+   "seeds": [
+    42,
+    43,
+    44
+   ],
+   "timesteps": 500000,
+   "sps": 270,
+   "priority": 4.16,
+   "test_eval": true
+  },
+  {
+   "group": "improved_reinforce_baseline",
+   "algo": "reinforce_baseline",
+   "variant": "rb_batch_nodisc",
+   "seeds": [
+    42,
+    43,
+    44
+   ],
+   "timesteps": 500000,
+   "sps": 1500,
+   "priority": 4.17,
+   "test_eval": true
+  },
+  {
+   "group": "improved_reinforce",
+   "algo": "reinforce",
+   "variant": "r_batch_nodisc",
+   "seeds": [
+    42,
+    43,
+    44
+   ],
+   "timesteps": 500000,
+   "sps": 2000,
+   "priority": 4.17,
+   "test_eval": true
+  },
+  {
+   "group": "screen2_ddqn_a64_norm_soft",
+   "algo": "ddqn",
+   "variant": "ddqn_a64_norm_soft",
+   "seeds": [
+    42
+   ],
+   "timesteps": 500000,
+   "sps": 300,
+   "priority": 4.5,
+   "test_eval": false,
+   "extra": [
+    "--recovery-freq",
+    "1000000000",
+    "--checkpoint-freq",
+    "1000000000"
+   ]
+  },
+  {
+   "group": "screen2_dqn_a64_norm_soft",
+   "algo": "dqn",
+   "variant": "dqn_a64_norm_soft",
+   "seeds": [
+    42
+   ],
+   "timesteps": 500000,
+   "sps": 300,
+   "priority": 4.51,
+   "test_eval": false,
+   "extra": [
+    "--recovery-freq",
+    "1000000000",
+    "--checkpoint-freq",
+    "1000000000"
+   ]
+  },
+  {
+   "group": "screen2_ddqn_a64_norm_nstep3",
+   "algo": "ddqn",
+   "variant": "ddqn_a64_norm_nstep3",
+   "seeds": [
+    42
+   ],
+   "timesteps": 500000,
+   "sps": 300,
+   "priority": 4.52,
+   "test_eval": false,
+   "extra": [
+    "--recovery-freq",
+    "1000000000",
+    "--checkpoint-freq",
+    "1000000000"
+   ]
+  },
+  {
+   "group": "screen2_dqn_a64_norm_nstep3",
+   "algo": "dqn",
+   "variant": "dqn_a64_norm_nstep3",
+   "seeds": [
+    42
+   ],
+   "timesteps": 500000,
+   "sps": 300,
+   "priority": 4.53,
+   "test_eval": false,
+   "extra": [
+    "--recovery-freq",
+    "1000000000",
+    "--checkpoint-freq",
+    "1000000000"
+   ]
+  },
+  {
+   "group": "screen2_ddqn_a64_norm_stable",
+   "algo": "ddqn",
+   "variant": "ddqn_a64_norm_stable",
+   "seeds": [
+    42
+   ],
+   "timesteps": 500000,
+   "sps": 300,
+   "priority": 4.54,
+   "test_eval": false,
+   "extra": [
+    "--recovery-freq",
+    "1000000000",
+    "--checkpoint-freq",
+    "1000000000"
+   ]
+  },
+  {
+   "group": "screen2_dqn_a64_norm_stable",
+   "algo": "dqn",
+   "variant": "dqn_a64_norm_stable",
+   "seeds": [
+    42
+   ],
+   "timesteps": 500000,
+   "sps": 300,
+   "priority": 4.55,
+   "test_eval": false,
+   "extra": [
+    "--recovery-freq",
+    "1000000000",
+    "--checkpoint-freq",
+    "1000000000"
+   ]
+  },
+  {
+   "group": "improved_sarsa",
+   "algo": "sarsa",
+   "variant": "sarsa_long",
+   "seeds": [
+    42,
+    43,
+    44
+   ],
+   "timesteps": 2000000,
+   "sps": 3400,
+   "priority": 4.6,
+   "test_eval": true
+  },
+  {
+   "group": "improved2_ddqn",
+   "algo": "ddqn",
+   "variant": "ddqn_a64_norm_nstep3",
+   "seeds": [
+    42,
+    43,
+    44
+   ],
+   "timesteps": 500000,
+   "sps": 500,
+   "priority": 4.7,
+   "test_eval": true
+  },
+  {
+   "group": "improved2_dqn",
+   "algo": "dqn",
+   "variant": "dqn_a64_norm_nstep3",
+   "seeds": [
+    42,
+    43,
+    44
+   ],
+   "timesteps": 500000,
+   "sps": 500,
+   "priority": 4.7,
+   "test_eval": true
+  }
+ ]
+}

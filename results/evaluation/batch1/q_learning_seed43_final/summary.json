@@ -1,0 +1,99 @@
+{
+  "kind": "evaluation",
+  "algo": "q_learning",
+  "action_mode": "deterministic",
+  "env_id": "Walker2d-v5",
+  "eval_seed_first": 10000,
+  "eval_seed_last": 10019,
+  "device": "cpu",
+  "model": {
+    "checkpoint": "models/q_learning/batch1_q_learning/seed_43/final_model.npz",
+    "checkpoint_sha256": "0c48be94c65fdc68abdd0d30a718b66d62531e34cfffb116bda67ff9c56a9068",
+    "training_seed": 43,
+    "training_timesteps": 500213,
+    "training_config_found": true,
+    "vecnormalize": null,
+    "vecnormalize_sha256": null
+  },
+  "versions": {
+    "python": "3.13.2",
+    "gymnasium": "1.4.0",
+    "mujoco": "4.0.1",
+    "stable-baselines3": "2.9.2",
+    "torch": "2.11.0+cu128",
+    "numpy": "2.5.5"
+  },
+  "git": {
+    "commit": "3d6635e348d4791ea6646102f4d62044a78030eb",
+    "uncommitted_changes": true
+  },
+  "evaluate_py_sha256": "7660700bfe8a90226a6b2d53a736750ec26e1a5fa837acb5d0ee00ac24ed2311",
+  "created": "2026-12-01T03:15:39",
+  "summary": {
+    "episodes": 20,
+    "falls": 20,
+    "fall_rate": 1.0,
+    "time_limit_episodes": 0,
+    "fall_causes": {
+      "torso_angle": 20
+    },
+    "metrics": {
+      "reward": {
+        "mean": 95.94710589382194,
+        "std": 15.823317215639022,
+        "median": 92.29263527400494,
+        "min": 73.33657317972704,
+        "max": 140.31139032702652
+      },
+      "length": {
+        "mean": 165.65,
+        "std": 16.105817843905122,
+        "median": 164.0,
+        "min": 145.0,
+        "max": 206.0
+      },
+      "duration_s": {
+        "mean": 1.3252000000000002,
+        "std": 0.12884654275124102,
+        "median": 1.312,
+        "min": 1.16,
+        "max": 1.6480000000000001
+      },
+      "distance_m": {
+        "mean": -0.5448075528075658,
+        "std": 0.03332532347633456,
+        "median": -0.5474927846951192,
+        "min": -0.6068821622726056,
+        "max": -0.48966523943739876
+      },
+      "avg_velocity_mps": {
+        "mean": -0.41412561608467613,
+        "std": 0.04031765303826451,
+        "median": -0.41833776716466237,
+        "min": -0.4837132883842029,
+        "max": -0.31041072653643803
+      },
+      "control_cost": {
+        "mean": 0.6019500052323565,
+        "std": 0.06253039315384959,
+        "median": 0.6060000052675605,
+        "min": 0.5220000045374036,
+        "max": 0.744000006467104
+      },
+      "forward_reward": {
+        "mean": -68.10094410094568,
+        "std": 4.1656654345418165,
+        "median": -68.43659808688989,
+        "min": -75.8602702840757,
+        "max": -61.20815492967484
+      },
+      "survive_reward": {
+        "mean": 164.65,
+        "std": 16.105817843905122,
+        "median": 163.0,
+        "min": 144.0,
+        "max": 205.0
+      }
+    }
+  }
+}

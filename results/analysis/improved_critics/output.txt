@@ -1,0 +1,9 @@
+screen_rb_critic             seed 42: mean V    94.3  mean return    86.8  explained variance   0.87
+screen_rb_batch              seed 42: mean V   134.8  mean return   144.8  explained variance   0.90
+screen_rb_batch_nodisc       seed 42: mean V   161.3  mean return   151.4  explained variance   0.65
+improved_reinforce_baseline  seed 42: mean V   161.3  mean return   151.4  explained variance   0.65
+improved_reinforce_baseline  seed 43: mean V   146.2  mean return   149.2  explained variance   0.99
+improved_reinforce_baseline  seed 44: mean V   155.4  mean return   157.8  explained variance   0.92
+improved_actor_critic        seed 42: mean V    93.0  mean return   103.0  explained variance   0.76
+improved_actor_critic        seed 43: mean V    54.2  mean return    58.3  explained variance   0.85
+improved_actor_critic        seed 44: mean V     3.8  mean return     5.6  explained variance   0.78

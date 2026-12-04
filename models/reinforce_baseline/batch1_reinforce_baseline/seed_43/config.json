@@ -1,0 +1,46 @@
+{
+  "algo": "reinforce_baseline",
+  "env_id": "Walker2d-v5",
+  "seed": 43,
+  "run_name": "batch1_reinforce_baseline",
+  "total_timesteps": 500000,
+  "normalize": false,
+  "device": "cpu",
+  "torch_threads": 1,
+  "n_envs": 1,
+  "eval_freq": 25000,
+  "eval_episodes": 10,
+  "eval_first_seed": 20000,
+  "checkpoint_freq": 100000,
+  "recovery_freq": 25000,
+  "learner": {
+    "implementation": "from scratch (PyTorch)",
+    "variant": "reinforce_baseline",
+    "gamma": 0.99,
+    "actor_lr": 0.0003,
+    "critic_lr": 0.001,
+    "hidden": [
+      64,
+      64
+    ],
+    "init_log_std": -0.5,
+    "log_std_bounds": [
+      -2.5,
+      0.5
+    ],
+    "optimizer": "Adam"
+  },
+  "versions": {
+    "python": "3.13.2",
+    "gymnasium": "1.4.0",
+    "mujoco": "4.0.1",
+    "stable-baselines3": "2.9.2",
+    "torch": "2.11.0+cu128",
+    "numpy": "2.5.5"
+  },
+  "git": {
+    "commit": "3d6635e348d4791ea6646102f4d62044a78030eb",
+    "uncommitted_changes": true
+  },
+  "started": "2026-12-01T01:41:57"
+}

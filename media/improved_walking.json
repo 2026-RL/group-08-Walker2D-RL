@@ -1,0 +1,155 @@
+{
+  "video": "media/improved_walking.mp4",
+  "env_id": "Walker2d-v5",
+  "resolution": [
+    1440,
+    720
+  ],
+  "playback_speed": 0.5,
+  "fps": 31.25,
+  "frames": 1185,
+  "duration_s": 37.92,
+  "title_card": [
+    "Reward shaping: noflight",
+    "Meets our walking criteria in 100% of development episodes.",
+    "Seed 42. First two test seeds, 0.5x speed."
+  ],
+  "episodes": [
+    {
+      "title": "Shaped PPO (noflight) s42",
+      "note": "",
+      "reset_seed": 10000,
+      "reward": 2831.032035849841,
+      "length": 1000,
+      "distance_m": 14.655039534997046,
+      "fell": 0,
+      "fall_cause": "",
+      "matches_saved_evaluation": true,
+      "flight_fraction": 0.017,
+      "alternation_fraction": 0.9047619047619048,
+      "walking_like": 1,
+      "model": {
+        "checkpoint": "models/ppo/batch2_shape_noflight/seed_42/final_model.zip",
+        "checkpoint_sha256": "241bbce6be2c21ad1d7a375492ad61a602c33556df0003cbcf626e1c8037108a",
+        "batch": "batch2",
+        "group": "shape_noflight",
+        "seed": 42,
+        "training_timesteps": 1001472
+      }
+    },
+    {
+      "title": "Shaped PPO (noflight) s42",
+      "note": "",
+      "reset_seed": 10001,
+      "reward": 2831.3648366688044,
+      "length": 1000,
+      "distance_m": 14.657686633843129,
+      "fell": 0,
+      "fall_cause": "",
+      "matches_saved_evaluation": true,
+      "flight_fraction": 0.017,
+      "alternation_fraction": 0.8636363636363636,
+      "walking_like": 1,
+      "model": {
+        "checkpoint": "models/ppo/batch2_shape_noflight/seed_42/final_model.zip",
+        "checkpoint_sha256": "241bbce6be2c21ad1d7a375492ad61a602c33556df0003cbcf626e1c8037108a",
+        "batch": "batch2",
+        "group": "shape_noflight",
+        "seed": 42,
+        "training_timesteps": 1001472
+      }
+    }
+  ],
+  "chosen_condition": "shape_noflight",
+  "development_measures": {
+    "shape_none": {
+      "42": {
+        "reward": 5023.0601078101445,
+        "fell": 0.2,
+        "walking_like": 0.0,
+        "flight_fraction": 0.5961968044519663
+      },
+      "43": {
+        "reward": 4952.107374088823,
+        "fell": 0.1,
+        "walking_like": 0.0,
+        "flight_fraction": 0.5178243243243242
+      },
+      "44": {
+        "reward": 3488.898214719974,
+        "fell": 0.1,
+        "walking_like": 0.0,
+        "flight_fraction": 0.7041199623352166
+      }
+    },
+    "shape_effort": {
+      "42": {
+        "reward": 4385.2113946143245,
+        "fell": 0.2,
+        "walking_like": 0.0,
+        "flight_fraction": 0.5822151696878832
+      },
+      "43": {
+        "reward": 4240.814406319563,
+        "fell": 0.1,
+        "walking_like": 0.0,
+        "flight_fraction": 0.5976808823529411
+      },
+      "44": {
+        "reward": 2949.8690636663055,
+        "fell": 0.9,
+        "walking_like": 0.0,
+        "flight_fraction": 0.5817067616643186
+      }
+    },
+    "shape_noflight": {
+      "42": {
+        "reward": 2829.8449355994476,
+        "fell": 0.0,
+        "walking_like": 1.0,
+        "flight_fraction": 0.016500000000000004
+      },
+      "43": {
+        "reward": 2875.7988827701256,
+        "fell": 0.0,
+        "walking_like": 1.0,
+        "flight_fraction": 0.0177
+      },
+      "44": {
+        "reward": 2785.500269822447,
+        "fell": 0.0,
+        "walking_like": 1.0,
+        "flight_fraction": 0.009899999999999997
+      }
+    },
+    "shape_walk": {
+      "42": {
+        "reward": 682.3957190110752,
+        "fell": 1.0,
+        "walking_like": 0.0,
+        "flight_fraction": 0.20986729465466122
+      },
+      "43": {
+        "reward": 3031.1407186299048,
+        "fell": 0.0,
+        "walking_like": 0.0,
+        "flight_fraction": 0.0343
+      },
+      "44": {
+        "reward": 2662.6774680808126,
+        "fell": 0.0,
+        "walking_like": 1.0,
+        "flight_fraction": 0.07449999999999998
+      }
+    }
+  },
+  "versions": {
+    "python": "3.13.2",
+    "gymnasium": "1.4.0",
+    "mujoco": "4.0.1",
+    "stable-baselines3": "2.9.2",
+    "torch": "2.11.0+cu128",
+    "numpy": "2.5.5"
+  },
+  "created": "2026-12-01T13:56:45"
+}

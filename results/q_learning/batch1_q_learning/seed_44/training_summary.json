@@ -1,0 +1,15 @@
+{
+  "algo": "q_learning",
+  "seed": 44,
+  "run_name": "batch1_q_learning",
+  "normalize": false,
+  "timesteps_completed": 500262,
+  "training_time_sec": 140.5,
+  "training_time_note": "includes periodic evaluation; other runs may share the CPU",
+  "average_steps_per_s": 3561.0,
+  "resumes": [],
+  "final_model": "models/q_learning/batch1_q_learning/seed_44/final_model.npz",
+  "finished": "2026-12-01T03:15:31",
+  "states_visited": 1723,
+  "states_total": 3456
+}

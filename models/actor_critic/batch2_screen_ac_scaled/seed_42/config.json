@@ -1,0 +1,65 @@
+{
+  "algo": "actor_critic",
+  "env_id": "Walker2d-v5",
+  "seed": 42,
+  "run_name": "batch2_screen_ac_scaled",
+  "total_timesteps": 200000,
+  "normalize": false,
+  "device": "cpu",
+  "variant": "ac_scaled",
+  "variant_spec": {
+    "algo": "actor_critic",
+    "hparams": {
+      "obs_norm": true,
+      "tanh_mean": true,
+      "actor_lr": 3e-05,
+      "reward_scale": 0.1,
+      "discount_weight": false
+    }
+  },
+  "torch_threads": 1,
+  "n_envs": 1,
+  "eval_freq": 25000,
+  "eval_episodes": 10,
+  "eval_first_seed": 20000,
+  "checkpoint_freq": 1000000000,
+  "recovery_freq": 1000000000,
+  "learner": {
+    "implementation": "from scratch (PyTorch)",
+    "variant": "actor_critic",
+    "gamma": 0.99,
+    "actor_lr": 3e-05,
+    "critic_lr": 0.001,
+    "hidden": [
+      64,
+      64
+    ],
+    "init_log_std": -0.5,
+    "log_std_bounds": [
+      -2.5,
+      0.5
+    ],
+    "optimizer": "Adam",
+    "obs_norm": true,
+    "tanh_mean": true,
+    "reward_scale": 0.1,
+    "discount_weight": false,
+    "batch_steps": 0,
+    "adv_norm": false,
+    "critic_epochs": 0,
+    "critic_minibatch": 64
+  },
+  "versions": {
+    "python": "3.13.2",
+    "gymnasium": "1.4.0",
+    "mujoco": "4.0.1",
+    "stable-baselines3": "2.9.2",
+    "torch": "2.11.0+cu128",
+    "numpy": "2.5.5"
+  },
+  "git": {
+    "commit": "3d6635e348d4791ea6646102f4d62044a78030eb",
+    "uncommitted_changes": true
+  },
+  "started": "2026-12-01T10:23:21"
+}

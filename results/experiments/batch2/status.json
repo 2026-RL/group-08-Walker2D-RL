@@ -1,0 +1,552 @@
+{
+  "updated": "2026-12-01T13:40:28",
+  "runner_pid": 10760,
+  "jobs": {
+    "screen_ppo_decay_seed42": {
+      "state": "done",
+      "attempts": 0,
+      "first_started": "2026-12-01T10:08:14",
+      "trained": "2026-12-01T10:20:46",
+      "finished": "2026-12-01T10:20:46"
+    },
+    "screen_ppo_8env_seed42": {
+      "state": "done",
+      "attempts": 0,
+      "first_started": "2026-12-01T10:08:14",
+      "trained": "2026-12-01T10:12:45",
+      "finished": "2026-12-01T10:12:45"
+    },
+    "screen_ppo_smallstep_seed42": {
+      "state": "done",
+      "attempts": 0,
+      "first_started": "2026-12-01T10:08:14",
+      "trained": "2026-12-01T10:24:57",
+      "finished": "2026-12-01T10:24:57"
+    },
+    "screen_ppo_gamma995_seed42": {
+      "state": "done",
+      "attempts": 0,
+      "first_started": "2026-12-01T10:08:14",
+      "trained": "2026-12-01T10:21:06",
+      "finished": "2026-12-01T10:21:06"
+    },
+    "screen_ppo_lowstd_seed42": {
+      "state": "done",
+      "attempts": 0,
+      "first_started": "2026-12-01T10:08:14",
+      "trained": "2026-12-01T10:21:06",
+      "finished": "2026-12-01T10:21:06"
+    },
+    "screen_ddqn_a64_norm_seed42": {
+      "state": "done",
+      "attempts": 0,
+      "first_started": "2026-12-01T10:08:14",
+      "trained": "2026-12-01T10:14:05",
+      "finished": "2026-12-01T10:14:05"
+    },
+    "screen_dqn_a64_norm_seed42": {
+      "state": "done",
+      "attempts": 0,
+      "first_started": "2026-12-01T10:12:45",
+      "trained": "2026-12-01T10:18:16",
+      "finished": "2026-12-01T10:18:16"
+    },
+    "screen_ddqn_a64_seed42": {
+      "state": "done",
+      "attempts": 0,
+      "first_started": "2026-12-01T10:14:05",
+      "trained": "2026-12-01T10:19:16",
+      "finished": "2026-12-01T10:19:16"
+    },
+    "screen_dqn_a64_seed42": {
+      "state": "done",
+      "attempts": 0,
+      "first_started": "2026-12-01T10:18:16",
+      "trained": "2026-12-01T10:23:17",
+      "finished": "2026-12-01T10:23:17"
+    },
+    "screen_ddqn_a729_norm_seed42": {
+      "state": "done",
+      "attempts": 0,
+      "first_started": "2026-12-01T10:19:16",
+      "trained": "2026-12-01T10:28:48",
+      "finished": "2026-12-01T10:28:48"
+    },
+    "screen_dqn_a729_norm_seed42": {
+      "state": "done",
+      "attempts": 0,
+      "first_started": "2026-12-01T10:20:46",
+      "trained": "2026-12-01T10:29:08",
+      "finished": "2026-12-01T10:29:08"
+    },
+    "screen_ac_bounded_seed42": {
+      "state": "done",
+      "attempts": 0,
+      "first_started": "2026-12-01T10:21:06",
+      "trained": "2026-12-01T10:32:09",
+      "finished": "2026-12-01T10:32:09"
+    },
+    "screen_ac_bounded_slow_seed42": {
+      "state": "done",
+      "attempts": 0,
+      "first_started": "2026-12-01T10:21:06",
+      "trained": "2026-12-01T10:31:48",
+      "finished": "2026-12-01T10:31:49"
+    },
+    "screen_ac_scaled_seed42": {
+      "state": "done",
+      "attempts": 0,
+      "first_started": "2026-12-01T10:23:17",
+      "trained": "2026-12-01T10:34:29",
+      "finished": "2026-12-01T10:34:29"
+    },
+    "screen_a2c_norm8_seed42": {
+      "state": "done",
+      "attempts": 0,
+      "first_started": "2026-12-01T10:24:57",
+      "trained": "2026-12-01T10:29:08",
+      "finished": "2026-12-01T10:29:08"
+    },
+    "screen_a2c_smallstd_seed42": {
+      "state": "done",
+      "attempts": 0,
+      "first_started": "2026-12-01T10:28:48",
+      "trained": "2026-12-01T10:32:49",
+      "finished": "2026-12-01T10:32:49"
+    },
+    "screen_a2c_long_rollout_seed42": {
+      "state": "done",
+      "attempts": 0,
+      "first_started": "2026-12-01T10:29:08",
+      "trained": "2026-12-01T10:32:59",
+      "finished": "2026-12-01T10:32:59"
+    },
+    "screen_rb_batch_seed42": {
+      "state": "done",
+      "attempts": 0,
+      "first_started": "2026-12-01T10:29:08",
+      "trained": "2026-12-01T10:34:59",
+      "finished": "2026-12-01T10:34:59"
+    },
+    "screen_rb_batch_nodisc_seed42": {
+      "state": "done",
+      "attempts": 0,
+      "first_started": "2026-12-01T10:31:49",
+      "trained": "2026-12-01T10:37:20",
+      "finished": "2026-12-01T10:37:20"
+    },
+    "screen_rb_batch_small_seed42": {
+      "state": "done",
+      "attempts": 0,
+      "first_started": "2026-12-01T10:32:09",
+      "trained": "2026-12-01T10:37:40",
+      "finished": "2026-12-01T10:37:40"
+    },
+    "screen_rb_critic_seed42": {
+      "state": "done",
+      "attempts": 0,
+      "first_started": "2026-12-01T10:32:49",
+      "trained": "2026-12-01T10:38:50",
+      "finished": "2026-12-01T10:38:50"
+    },
+    "screen_r_batch_seed42": {
+      "state": "done",
+      "attempts": 0,
+      "first_started": "2026-12-01T10:32:59",
+      "trained": "2026-12-01T10:36:50",
+      "finished": "2026-12-01T10:36:50"
+    },
+    "screen_r_batch_nodisc_seed42": {
+      "state": "done",
+      "attempts": 0,
+      "first_started": "2026-12-01T10:34:29",
+      "trained": "2026-12-01T10:38:40",
+      "finished": "2026-12-01T10:38:40"
+    },
+    "screen_q_long_seed42": {
+      "state": "done",
+      "attempts": 0,
+      "first_started": "2026-12-01T12:29:33",
+      "trained": "2026-12-01T12:39:56",
+      "finished": "2026-12-01T12:39:56"
+    },
+    "screen_q_visit_seed42": {
+      "state": "done",
+      "attempts": 0,
+      "first_started": "2026-12-01T12:30:24",
+      "trained": "2026-12-01T12:40:56",
+      "finished": "2026-12-01T12:40:56"
+    },
+    "screen_sarsa_long_seed42": {
+      "state": "done",
+      "attempts": 0,
+      "first_started": "2026-12-01T12:31:14",
+      "trained": "2026-12-01T12:41:16",
+      "finished": "2026-12-01T12:41:16"
+    },
+    "screen_sarsa_visit_seed42": {
+      "state": "done",
+      "attempts": 0,
+      "first_started": "2026-12-01T13:00:30",
+      "trained": "2026-12-01T13:10:21",
+      "finished": "2026-12-01T13:10:21"
+    },
+    "improved_ppo_seed42": {
+      "state": "done",
+      "attempts": 0,
+      "first_started": "2026-12-01T10:34:59",
+      "trained": "2026-12-01T10:51:23",
+      "finished": "2026-12-01T10:51:53"
+    },
+    "improved_ppo_seed43": {
+      "state": "done",
+      "attempts": 0,
+      "first_started": "2026-12-01T10:36:50",
+      "trained": "2026-12-01T10:53:43",
+      "finished": "2026-12-01T10:54:13"
+    },
+    "improved_ppo_seed44": {
+      "state": "done",
+      "attempts": 0,
+      "first_started": "2026-12-01T10:37:20",
+      "trained": "2026-12-01T10:53:43",
+      "finished": "2026-12-01T10:54:03"
+    },
+    "improved_ddqn_seed42": {
+      "state": "done",
+      "attempts": 0,
+      "first_started": "2026-12-01T10:37:40",
+      "trained": "2026-12-01T10:56:44",
+      "finished": "2026-12-01T10:56:54"
+    },
+    "improved_ddqn_seed43": {
+      "state": "done",
+      "attempts": 0,
+      "first_started": "2026-12-01T10:38:50",
+      "trained": "2026-12-01T10:57:44",
+      "finished": "2026-12-01T10:57:54"
+    },
+    "improved_ddqn_seed44": {
+      "state": "done",
+      "attempts": 0,
+      "first_started": "2026-12-01T11:11:27",
+      "trained": "2026-12-01T11:30:31",
+      "finished": "2026-12-01T11:30:51"
+    },
+    "improved_dqn_seed42": {
+      "state": "done",
+      "attempts": 0,
+      "first_started": "2026-12-01T10:38:40",
+      "trained": "2026-12-01T10:56:34",
+      "finished": "2026-12-01T10:56:44"
+    },
+    "improved_dqn_seed43": {
+      "state": "done",
+      "attempts": 0,
+      "first_started": "2026-12-01T11:10:07",
+      "trained": "2026-12-01T11:28:00",
+      "finished": "2026-12-01T11:28:10"
+    },
+    "improved_dqn_seed44": {
+      "state": "done",
+      "attempts": 0,
+      "first_started": "2026-12-01T11:11:47",
+      "trained": "2026-12-01T11:29:50",
+      "finished": "2026-12-01T11:30:00"
+    },
+    "shape_none_seed42": {
+      "state": "done",
+      "attempts": 0,
+      "first_started": "2026-12-01T11:28:10",
+      "trained": "2026-12-01T12:01:47",
+      "finished": "2026-12-01T12:02:48"
+    },
+    "shape_none_seed43": {
+      "state": "done",
+      "attempts": 0,
+      "first_started": "2026-12-01T11:30:51",
+      "trained": "2026-12-01T12:04:08",
+      "finished": "2026-12-01T12:04:49"
+    },
+    "shape_none_seed44": {
+      "state": "done",
+      "attempts": 0,
+      "first_started": "2026-12-01T12:04:39",
+      "trained": "2026-12-01T12:27:33",
+      "finished": "2026-12-01T12:28:03"
+    },
+    "shape_effort_seed42": {
+      "state": "done",
+      "attempts": 0,
+      "first_started": "2026-12-01T11:30:00",
+      "trained": "2026-12-01T12:03:58",
+      "finished": "2026-12-01T12:04:39"
+    },
+    "shape_effort_seed43": {
+      "state": "done",
+      "attempts": 0,
+      "first_started": "2026-12-01T11:31:21",
+      "trained": "2026-12-01T12:04:08",
+      "finished": "2026-12-01T12:04:39"
+    },
+    "shape_effort_seed44": {
+      "state": "done",
+      "attempts": 0,
+      "first_started": "2026-12-01T12:04:39",
+      "trained": "2026-12-01T12:28:23",
+      "finished": "2026-12-01T12:28:53"
+    },
+    "shape_noflight_seed42": {
+      "state": "done",
+      "attempts": 0,
+      "first_started": "2026-12-01T11:30:31",
+      "trained": "2026-12-01T12:04:38",
+      "finished": "2026-12-01T12:05:19"
+    },
+    "shape_noflight_seed43": {
+      "state": "done",
+      "attempts": 0,
+      "first_started": "2026-12-01T12:02:48",
+      "trained": "2026-12-01T12:27:33",
+      "finished": "2026-12-01T12:28:13"
+    },
+    "shape_noflight_seed44": {
+      "state": "done",
+      "attempts": 0,
+      "first_started": "2026-12-01T12:04:49",
+      "trained": "2026-12-01T12:29:43",
+      "finished": "2026-12-01T12:30:24"
+    },
+    "shape_walk_seed42": {
+      "state": "done",
+      "attempts": 0,
+      "first_started": "2026-12-01T11:30:51",
+      "trained": "2026-12-01T12:03:28",
+      "finished": "2026-12-01T12:03:58"
+    },
+    "shape_walk_seed43": {
+      "state": "done",
+      "attempts": 0,
+      "first_started": "2026-12-01T12:03:58",
+      "trained": "2026-12-01T12:28:53",
+      "finished": "2026-12-01T12:29:33"
+    },
+    "shape_walk_seed44": {
+      "state": "done",
+      "attempts": 0,
+      "first_started": "2026-12-01T12:05:19",
+      "trained": "2026-12-01T12:30:34",
+      "finished": "2026-12-01T12:31:14"
+    },
+    "shape_probe_healthy3_seed42": {
+      "state": "done",
+      "attempts": 0,
+      "first_started": "2026-12-01T12:28:03",
+      "trained": "2026-12-01T12:59:50",
+      "finished": "2026-12-01T13:00:30"
+    },
+    "shape_probe_healthy3_seed43": {
+      "state": "done",
+      "attempts": 0,
+      "first_started": "2026-12-01T12:28:13",
+      "trained": "2026-12-01T13:00:20",
+      "finished": "2026-12-01T13:01:00"
+    },
+    "shape_probe_healthy3_seed44": {
+      "state": "done",
+      "attempts": 0,
+      "first_started": "2026-12-01T12:28:53",
+      "trained": "2026-12-01T13:01:00",
+      "finished": "2026-12-01T13:01:40"
+    },
+    "improved_a2c_seed42": {
+      "state": "done",
+      "attempts": 0,
+      "first_started": "2026-12-01T10:51:53",
+      "trained": "2026-12-01T10:57:14",
+      "finished": "2026-12-01T10:57:44"
+    },
+    "improved_a2c_seed43": {
+      "state": "done",
+      "attempts": 0,
+      "first_started": "2026-12-01T10:54:03",
+      "trained": "2026-12-01T10:59:14",
+      "finished": "2026-12-01T10:59:35"
+    },
+    "improved_a2c_seed44": {
+      "state": "done",
+      "attempts": 0,
+      "first_started": "2026-12-01T10:54:13",
+      "trained": "2026-12-01T10:59:35",
+      "finished": "2026-12-01T10:59:55"
+    },
+    "improved_actor_critic_seed42": {
+      "state": "done",
+      "attempts": 0,
+      "first_started": "2026-12-01T10:56:44",
+      "trained": "2026-12-01T11:30:41",
+      "finished": "2026-12-01T11:30:51"
+    },
+    "improved_actor_critic_seed43": {
+      "state": "done",
+      "attempts": 0,
+      "first_started": "2026-12-01T10:56:54",
+      "trained": "2026-12-01T11:30:21",
+      "finished": "2026-12-01T11:30:31"
+    },
+    "improved_actor_critic_seed44": {
+      "state": "done",
+      "attempts": 0,
+      "first_started": "2026-12-01T10:57:44",
+      "trained": "2026-12-01T11:31:11",
+      "finished": "2026-12-01T11:31:21"
+    },
+    "improved_reinforce_baseline_seed42": {
+      "state": "done",
+      "attempts": 0,
+      "first_started": "2026-12-01T10:57:54",
+      "trained": "2026-12-01T11:04:45",
+      "finished": "2026-12-01T11:04:56"
+    },
+    "improved_reinforce_baseline_seed43": {
+      "state": "done",
+      "attempts": 0,
+      "first_started": "2026-12-01T10:59:55",
+      "trained": "2026-12-01T11:06:46",
+      "finished": "2026-12-01T11:06:56"
+    },
+    "improved_reinforce_baseline_seed44": {
+      "state": "done",
+      "attempts": 0,
+      "first_started": "2026-12-01T11:04:56",
+      "trained": "2026-12-01T11:11:17",
+      "finished": "2026-12-01T11:11:27"
+    },
+    "improved_reinforce_seed42": {
+      "state": "done",
+      "attempts": 0,
+      "first_started": "2026-12-01T10:59:35",
+      "trained": "2026-12-01T11:04:45",
+      "finished": "2026-12-01T11:04:56"
+    },
+    "improved_reinforce_seed43": {
+      "state": "done",
+      "attempts": 0,
+      "first_started": "2026-12-01T11:04:56",
+      "trained": "2026-12-01T11:09:56",
+      "finished": "2026-12-01T11:10:07"
+    },
+    "improved_reinforce_seed44": {
+      "state": "done",
+      "attempts": 0,
+      "first_started": "2026-12-01T11:06:56",
+      "trained": "2026-12-01T11:11:37",
+      "finished": "2026-12-01T11:11:47"
+    },
+    "screen2_ddqn_a64_norm_soft_seed42": {
+      "state": "done",
+      "attempts": 0,
+      "first_started": "2026-12-01T12:39:56",
+      "trained": "2026-12-01T13:00:10",
+      "finished": "2026-12-01T13:00:10"
+    },
+    "screen2_dqn_a64_norm_soft_seed42": {
+      "state": "done",
+      "attempts": 0,
+      "first_started": "2026-12-01T12:40:56",
+      "trained": "2026-12-01T13:00:00",
+      "finished": "2026-12-01T13:00:00"
+    },
+    "screen2_ddqn_a64_norm_nstep3_seed42": {
+      "state": "done",
+      "attempts": 0,
+      "first_started": "2026-12-01T12:41:16",
+      "trained": "2026-12-01T13:00:00",
+      "finished": "2026-12-01T13:00:00"
+    },
+    "screen2_dqn_a64_norm_nstep3_seed42": {
+      "state": "done",
+      "attempts": 0,
+      "first_started": "2026-12-01T13:00:00",
+      "trained": "2026-12-01T13:16:13",
+      "finished": "2026-12-01T13:16:13"
+    },
+    "screen2_ddqn_a64_norm_stable_seed42": {
+      "state": "done",
+      "attempts": 0,
+      "first_started": "2026-12-01T13:00:00",
+      "trained": "2026-12-01T13:18:33",
+      "finished": "2026-12-01T13:18:33"
+    },
+    "screen2_dqn_a64_norm_stable_seed42": {
+      "state": "done",
+      "attempts": 0,
+      "first_started": "2026-12-01T13:00:10",
+      "trained": "2026-12-01T13:17:53",
+      "finished": "2026-12-01T13:17:53"
+    },
+    "improved_sarsa_seed42": {
+      "state": "done",
+      "attempts": 0,
+      "first_started": "2026-12-01T13:11:02",
+      "trained": "2026-12-01T13:20:14",
+      "finished": "2026-12-01T13:20:34"
+    },
+    "improved_sarsa_seed43": {
+      "state": "done",
+      "attempts": 0,
+      "first_started": "2026-12-01T13:11:02",
+      "trained": "2026-12-01T13:20:14",
+      "finished": "2026-12-01T13:20:34"
+    },
+    "improved_sarsa_seed44": {
+      "state": "done",
+      "attempts": 0,
+      "first_started": "2026-12-01T13:11:02",
+      "trained": "2026-12-01T13:20:14",
+      "finished": "2026-12-01T13:20:34"
+    },
+    "improved2_ddqn_seed42": {
+      "state": "done",
+      "attempts": 0,
+      "first_started": "2026-12-01T13:18:53",
+      "trained": "2026-12-01T13:38:58",
+      "finished": "2026-12-01T13:39:18"
+    },
+    "improved2_ddqn_seed43": {
+      "state": "done",
+      "attempts": 0,
+      "first_started": "2026-12-01T13:18:54",
+      "trained": "2026-12-01T13:38:48",
+      "finished": "2026-12-01T13:38:58"
+    },
+    "improved2_ddqn_seed44": {
+      "state": "done",
+      "attempts": 0,
+      "first_started": "2026-12-01T13:20:34",
+      "trained": "2026-12-01T13:40:18",
+      "finished": "2026-12-01T13:40:28"
+    },
+    "improved2_dqn_seed42": {
+      "state": "done",
+      "attempts": 0,
+      "first_started": "2026-12-01T13:18:53",
+      "trained": "2026-12-01T13:37:47",
+      "finished": "2026-12-01T13:38:08"
+    },
+    "improved2_dqn_seed43": {
+      "state": "done",
+      "attempts": 0,
+      "first_started": "2026-12-01T13:20:34",
+      "trained": "2026-12-01T13:39:38",
+      "finished": "2026-12-01T13:39:48"
+    },
+    "improved2_dqn_seed44": {
+      "state": "done",
+      "attempts": 0,
+      "first_started": "2026-12-01T13:20:34",
+      "trained": "2026-12-01T13:39:38",
+      "finished": "2026-12-01T13:39:48"
+    }
+  }
+}

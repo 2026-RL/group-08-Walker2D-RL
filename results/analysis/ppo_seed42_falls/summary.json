@@ -1,0 +1,341 @@
+{
+  "kind": "analysis",
+  "gamma": 0.99,
+  "dt_s": 0.008,
+  "checkpoint": "models/ppo/seed_42/ppo_walker2d_final.zip",
+  "checkpoint_sha256": "5bfdd231a09e13c94d91784c210ce030010523df4255b0da5fc1901270f4e783",
+  "test_seeds": [
+    10000,
+    10019
+  ],
+  "development_seeds": [
+    20000,
+    20019
+  ],
+  "replays_matching_saved_evaluation": 20,
+  "return_comparison": {
+    "Random": {
+      "episodes": 20,
+      "mean_length": 20.4,
+      "falls": 20,
+      "mean_return": 0.855216958012672,
+      "mean_forward_reward": -18.50459951521284,
+      "mean_survive_reward": 19.4,
+      "mean_control_cost": 0.04018352677449002,
+      "mean_reward_per_step": -0.00818364346006425,
+      "mean_discounted_return": 1.0817481046182693
+    },
+    "Zero torque": {
+      "episodes": 20,
+      "mean_length": 114.6,
+      "falls": 20,
+      "mean_return": 92.58180601074689,
+      "mean_forward_reward": -21.018193989253096,
+      "mean_survive_reward": 113.6,
+      "mean_control_cost": 0.0,
+      "mean_reward_per_step": 0.8077027071441298,
+      "mean_discounted_return": 59.22154218134324
+    },
+    "PPO seed 42": {
+      "episodes": 20,
+      "mean_length": 255.1,
+      "falls": 20,
+      "mean_return": 733.7227329591534,
+      "mean_forward_reward": 480.73843408833307,
+      "mean_survive_reward": 254.1,
+      "mean_control_cost": 1.1157011291797971,
+      "mean_reward_per_step": 2.8696953334529516,
+      "mean_discounted_return": 197.54244015429975
+    }
+  },
+  "ppo_gait_across_episodes": {
+    "length": {
+      "mean": 255.1,
+      "min": 226.0,
+      "max": 309.0,
+      "episodes_with_value": 20
+    },
+    "reward": {
+      "mean": 733.7227329591533,
+      "min": 648.5436485221236,
+      "max": 917.7310853331768,
+      "episodes_with_value": 20
+    },
+    "distance_m": {
+      "mean": 3.845907472706665,
+      "min": 3.3898761363390957,
+      "max": 4.908530153169401,
+      "episodes_with_value": 20
+    },
+    "first_step_angle_over_0p5": {
+      "mean": 99.1,
+      "min": 89.0,
+      "max": 116.0,
+      "episodes_with_value": 20
+    },
+    "first_sustained_single_support_step": {
+      "mean": 97.75,
+      "min": 87.0,
+      "max": 111.0,
+      "episodes_with_value": 20
+    },
+    "frac_both_feet": {
+      "mean": 0.3264446139343259,
+      "min": 0.2542372881355932,
+      "max": 0.38910505836575876,
+      "episodes_with_value": 20
+    },
+    "frac_right_only": {
+      "mean": 0.11775322879930698,
+      "min": 0.09385113268608414,
+      "max": 0.14056224899598393,
+      "episodes_with_value": 20
+    },
+    "frac_left_only": {
+      "mean": 0.1596441452910962,
+      "min": 0.12605042016806722,
+      "max": 0.2135593220338983,
+      "episodes_with_value": 20
+    },
+    "frac_no_foot": {
+      "mean": 0.3961580119752709,
+      "min": 0.3373493975903614,
+      "max": 0.4271186440677966,
+      "episodes_with_value": 20
+    },
+    "steps_with_other_body_contact": {
+      "mean": 2.2,
+      "min": 0.0,
+      "max": 7.0,
+      "episodes_with_value": 20
+    },
+    "max_torso_angle_rad": {
+      "mean": 0.8637704059304486,
+      "min": 0.7547345954431867,
+      "max": 0.9794364058302956,
+      "episodes_with_value": 20
+    },
+    "mean_torso_angle_last_100_rad": {
+      "mean": 0.5907831485711039,
+      "min": 0.5330335685775213,
+      "max": 0.6756698407794994,
+      "episodes_with_value": 20
+    },
+    "final_torso_angle_rad": {
+      "mean": 0.8232753582135792,
+      "min": 0.5583277971895934,
+      "max": 0.9637107250704161,
+      "episodes_with_value": 20
+    },
+    "mean_velocity_first_100_mps": {
+      "mean": 0.6571550839488339,
+      "min": 0.4627643437279684,
+      "max": 0.7855990200310005,
+      "episodes_with_value": 20
+    },
+    "mean_velocity_after_100_mps": {
+      "mean": 2.675891734295781,
+      "min": 2.5246836970857136,
+      "max": 2.765684961003273,
+      "episodes_with_value": 20
+    },
+    "frac_actions_saturated": {
+      "mean": 0.5738494265565373,
+      "min": 0.5180790960451978,
+      "max": 0.619325551232166,
+      "episodes_with_value": 20
+    },
+    "frac_right_thigh_near_forward_limit": {
+      "mean": 0.46033732127447696,
+      "min": 0.37919463087248323,
+      "max": 0.5783132530120482,
+      "episodes_with_value": 20
+    },
+    "frac_left_thigh_near_forward_limit": {
+      "mean": 0.9079783956421495,
+      "min": 0.8487394957983193,
+      "max": 0.9547325102880658,
+      "episodes_with_value": 20
+    }
+  },
+  "checkpoint_progression": [
+    {
+      "checkpoint": "models/ppo/seed_42/checkpoints/ppo_walker2d_50000_steps.zip",
+      "training_steps": 50000,
+      "reward_mean": 271.4085131017198,
+      "reward_std": 5.67332473041153,
+      "length_mean": 153.3,
+      "length_std": 5.151392249214106,
+      "velocity_mean_mps": 0.7802319368031545,
+      "velocity_std_mps": 0.02367055255736557,
+      "distance_mean_m": 0.9559708228097161,
+      "falls": 20,
+      "episodes": 20,
+      "fall_causes": "height_low:20",
+      "final_torso_angle_mean_rad": 0.902178355728158
+    },
+    {
+      "checkpoint": "models/ppo/seed_42/checkpoints/ppo_walker2d_100000_steps.zip",
+      "training_steps": 100000,
+      "reward_mean": 274.0803304828066,
+      "reward_std": 4.692067328376115,
+      "length_mean": 144.35,
+      "length_std": 3.6022653691078457,
+      "velocity_mean_mps": 0.9090349455783503,
+      "velocity_std_mps": 0.016035518327080188,
+      "distance_mean_m": 1.0493337459330703,
+      "falls": 20,
+      "episodes": 20,
+      "fall_causes": "height_low:20",
+      "final_torso_angle_mean_rad": 0.9713667057373584
+    },
+    {
+      "checkpoint": "models/ppo/seed_42/checkpoints/ppo_walker2d_150000_steps.zip",
+      "training_steps": 150000,
+      "reward_mean": 402.1296089113416,
+      "reward_std": 5.282924449687247,
+      "length_mean": 201.7,
+      "length_std": 3.7710810958634853,
+      "velocity_mean_mps": 1.0025640724365046,
+      "velocity_std_mps": 0.013151205255575435,
+      "distance_mean_m": 1.6173988518337385,
+      "falls": 20,
+      "episodes": 20,
+      "fall_causes": "height_low:20",
+      "final_torso_angle_mean_rad": 0.956715458563741
+    },
+    {
+      "checkpoint": "models/ppo/seed_42/checkpoints/ppo_walker2d_200000_steps.zip",
+      "training_steps": 200000,
+      "reward_mean": 483.13117777122744,
+      "reward_std": 5.839107456495794,
+      "length_mean": 210.35,
+      "length_std": 4.132986686086518,
+      "velocity_mean_mps": 1.3059704727140553,
+      "velocity_std_mps": 0.021236233952058536,
+      "distance_mean_m": 2.197089358379522,
+      "falls": 20,
+      "episodes": 20,
+      "fall_causes": "height_low:17;torso_angle:3",
+      "final_torso_angle_mean_rad": 0.9866077533583633
+    },
+    {
+      "checkpoint": "models/ppo/seed_42/checkpoints/ppo_walker2d_250000_steps.zip",
+      "training_steps": 250000,
+      "reward_mean": 602.2190963274294,
+      "reward_std": 9.608449248353324,
+      "length_mean": 247.55,
+      "length_std": 7.308790669641016,
+      "velocity_mean_mps": 1.4417801961462233,
+      "velocity_std_mps": 0.03473804885860451,
+      "distance_mean_m": 2.8533859062337,
+      "falls": 20,
+      "episodes": 20,
+      "fall_causes": "height_low:20",
+      "final_torso_angle_mean_rad": 0.8767041199710162
+    },
+    {
+      "checkpoint": "models/ppo/seed_42/checkpoints/ppo_walker2d_300000_steps.zip",
+      "training_steps": 300000,
+      "reward_mean": 647.3787923777015,
+      "reward_std": 10.670183130811479,
+      "length_mean": 281.65,
+      "length_std": 8.597888357644933,
+      "velocity_mean_mps": 1.3077441499877809,
+      "velocity_std_mps": 0.06575823534036418,
+      "distance_mean_m": 2.9429009208585173,
+      "falls": 20,
+      "episodes": 20,
+      "fall_causes": "height_low:17;torso_angle:3",
+      "final_torso_angle_mean_rad": 0.9141256992973558
+    },
+    {
+      "checkpoint": "models/ppo/seed_42/checkpoints/ppo_walker2d_350000_steps.zip",
+      "training_steps": 350000,
+      "reward_mean": 588.6811814449717,
+      "reward_std": 28.293381512310017,
+      "length_mean": 228.4,
+      "length_std": 18.059550615146893,
+      "velocity_mean_mps": 1.5921497519358234,
+      "velocity_std_mps": 0.08359619638086709,
+      "distance_mean_m": 2.8979135213525877,
+      "falls": 20,
+      "episodes": 20,
+      "fall_causes": "height_low:20",
+      "final_torso_angle_mean_rad": 0.8318957880293028
+    },
+    {
+      "checkpoint": "models/ppo/seed_42/checkpoints/ppo_walker2d_400000_steps.zip",
+      "training_steps": 400000,
+      "reward_mean": 623.2861782841514,
+      "reward_std": 10.718911475391717,
+      "length_mean": 234.75,
+      "length_std": 8.884492699435112,
+      "velocity_mean_mps": 1.6658588945316073,
+      "velocity_std_mps": 0.065253423485753,
+      "distance_mean_m": 3.124397169739438,
+      "falls": 20,
+      "episodes": 20,
+      "fall_causes": "height_low:20",
+      "final_torso_angle_mean_rad": 0.7849595106006472
+    },
+    {
+      "checkpoint": "models/ppo/seed_42/checkpoints/ppo_walker2d_450000_steps.zip",
+      "training_steps": 450000,
+      "reward_mean": 643.2797443931515,
+      "reward_std": 10.07133310828164,
+      "length_mean": 243.6,
+      "length_std": 7.982876410760327,
+      "velocity_mean_mps": 1.6507686634010335,
+      "velocity_std_mps": 0.04725581026569524,
+      "distance_mean_m": 3.214202885365906,
+      "falls": 20,
+      "episodes": 20,
+      "fall_causes": "height_low:20",
+      "final_torso_angle_mean_rad": 0.8331246242807742
+    },
+    {
+      "checkpoint": "models/ppo/seed_42/checkpoints/ppo_walker2d_500000_steps.zip",
+      "training_steps": 500000,
+      "reward_mean": 690.5991965539537,
+      "reward_std": 57.88901605198868,
+      "length_mean": 242.8,
+      "length_std": 17.506690450405404,
+      "velocity_mean_mps": 1.8521914881616148,
+      "velocity_std_mps": 0.07736784879364379,
+      "distance_mean_m": 3.5990751439153805,
+      "falls": 20,
+      "episodes": 20,
+      "fall_causes": "height_low:20",
+      "final_torso_angle_mean_rad": 0.7998437592340513
+    },
+    {
+      "checkpoint": "models/ppo/seed_42/ppo_walker2d_final.zip",
+      "training_steps": 501760,
+      "reward_mean": 757.2303606979945,
+      "reward_std": 99.46384589154802,
+      "length_mean": 263.95,
+      "length_std": 23.96592976443193,
+      "velocity_mean_mps": 1.8688775492442837,
+      "velocity_std_mps": 0.138629860588348,
+      "distance_mean_m": 3.9635649119456198,
+      "falls": 20,
+      "episodes": 20,
+      "fall_causes": "height_low:20",
+      "final_torso_angle_mean_rad": 0.7826021313141751
+    }
+  ],
+  "versions": {
+    "python": "3.13.2",
+    "gymnasium": "1.4.0",
+    "mujoco": "4.0.1",
+    "stable-baselines3": "2.9.2",
+    "torch": "2.11.0+cu128",
+    "numpy": "2.5.5"
+  },
+  "git": {
+    "commit": "3d6635e348d4791ea6646102f4d62044a78030eb",
+    "uncommitted_changes": true
+  },
+  "created": "2026-11-30T23:49:36"
+}

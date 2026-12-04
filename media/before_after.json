@@ -1,0 +1,366 @@
+{
+  "video": "media/before_after.mp4",
+  "env_id": "Walker2d-v5",
+  "resolution": [
+    1440,
+    720
+  ],
+  "playback_speed": 0.5,
+  "fps": 31.25,
+  "frames": 1790,
+  "duration_s": 57.28,
+  "title_card": [
+    "Before and after: four weak methods",
+    "Original settings, then improved settings. 500k steps each.",
+    "Median development seed; test seed 10000; 0.5x speed."
+  ],
+  "episodes": [
+    {
+      "title": "A2C: original",
+      "note": "seed 44  |  reset seed 10000",
+      "reset_seed": 10000,
+      "reward": 301.7937294681163,
+      "length": 180,
+      "distance_m": 0.9909543848399646,
+      "fell": 1,
+      "fall_cause": "height_low",
+      "matches_saved_evaluation": true,
+      "flight_fraction": 0.03333333333333333,
+      "alternation_fraction": 1.0,
+      "walking_like": 0,
+      "model": {
+        "checkpoint": "models/a2c/batch1_a2c/seed_44/final_model.zip",
+        "checkpoint_sha256": "2115d18fbc932cffa392cbadb05252026def777057fd61fd07ef5b8f9f654197",
+        "batch": "batch1",
+        "group": "a2c",
+        "seed": 44,
+        "training_timesteps": 500000
+      }
+    },
+    {
+      "title": "A2C: improved",
+      "note": "seed 42  |  reset seed 10000",
+      "reset_seed": 10000,
+      "reward": 1593.1744762221401,
+      "length": 1000,
+      "distance_m": 4.790189251255271,
+      "fell": 0,
+      "fall_cause": "",
+      "matches_saved_evaluation": true,
+      "flight_fraction": 0.354,
+      "alternation_fraction": 0.6666666666666666,
+      "walking_like": 0,
+      "model": {
+        "checkpoint": "models/a2c/batch2_improved_a2c/seed_42/final_model.zip",
+        "checkpoint_sha256": "8b17eccf6d65d5201569773415d01df1c0319d0fd743de1b390b1dda0772a9ac",
+        "batch": "batch2",
+        "group": "improved_a2c",
+        "seed": 42,
+        "training_timesteps": 500000
+      }
+    },
+    {
+      "title": "Actor-critic: original",
+      "note": "seed 43  |  reset seed 10000",
+      "reset_seed": 10000,
+      "reward": 79.95123268794558,
+      "length": 194,
+      "distance_m": -0.8950781384154924,
+      "fell": 1,
+      "fall_cause": "height_low",
+      "matches_saved_evaluation": true,
+      "flight_fraction": 0.030927835051546393,
+      "alternation_fraction": 1.0,
+      "walking_like": 0,
+      "model": {
+        "checkpoint": "models/actor_critic/batch1_actor_critic/seed_43/final_model.pt",
+        "checkpoint_sha256": "11100e1b262961941bd984c4bec100113c1314488d5102f1a85ee6e60c1ec60b",
+        "batch": "batch1",
+        "group": "actor_critic",
+        "seed": 43,
+        "training_timesteps": 500189
+      }
+    },
+    {
+      "title": "Actor-critic: improved",
+      "note": "seed 43  |  reset seed 10000",
+      "reset_seed": 10000,
+      "reward": 275.6847577109454,
+      "length": 157,
+      "distance_m": 0.9648003536354648,
+      "fell": 1,
+      "fall_cause": "height_low",
+      "matches_saved_evaluation": true,
+      "flight_fraction": 0.03821656050955414,
+      "alternation_fraction": NaN,
+      "walking_like": 0,
+      "model": {
+        "checkpoint": "models/actor_critic/batch2_improved_actor_critic/seed_43/final_model.pt",
+        "checkpoint_sha256": "008022eddb095d090cdf76e8ba24cb469c1920c0cbfb0f60e5a172b70974e474",
+        "batch": "batch2",
+        "group": "improved_actor_critic",
+        "seed": 43,
+        "training_timesteps": 500038
+      }
+    },
+    {
+      "title": "REINFORCE+baseline: original",
+      "note": "seed 44  |  reset seed 10000",
+      "reset_seed": 10000,
+      "reward": 246.08585644512036,
+      "length": 131,
+      "distance_m": 0.9297324147937852,
+      "fell": 1,
+      "fall_cause": "height_low",
+      "matches_saved_evaluation": true,
+      "flight_fraction": 0.07633587786259542,
+      "alternation_fraction": 1.0,
+      "walking_like": 0,
+      "model": {
+        "checkpoint": "models/reinforce_baseline/batch1_reinforce_baseline/seed_44/final_model.pt",
+        "checkpoint_sha256": "ab5666bb5de2cafc0a846909abb8e0d462e6a2a53809023eda8f8fcd9cf81306",
+        "batch": "batch1",
+        "group": "reinforce_baseline",
+        "seed": 44,
+        "training_timesteps": 500067
+      }
+    },
+    {
+      "title": "REINFORCE+baseline: improved",
+      "note": "seed 44  |  reset seed 10000",
+      "reset_seed": 10000,
+      "reward": 521.2923660572709,
+      "length": 207,
+      "distance_m": 2.529984652478134,
+      "fell": 1,
+      "fall_cause": "height_low",
+      "matches_saved_evaluation": true,
+      "flight_fraction": 0.34782608695652173,
+      "alternation_fraction": 0.875,
+      "walking_like": 0,
+      "model": {
+        "checkpoint": "models/reinforce_baseline/batch2_improved_reinforce_baseline/seed_44/final_model.pt",
+        "checkpoint_sha256": "f1eee63d0e87d03b4e76558c4a55077c25807120fdb92771d7d076643d11fe38",
+        "batch": "batch2",
+        "group": "improved_reinforce_baseline",
+        "seed": 44,
+        "training_timesteps": 502608
+      }
+    },
+    {
+      "title": "DQN: original",
+      "note": "seed 42  |  reset seed 10000",
+      "reset_seed": 10000,
+      "reward": 48.149541787170335,
+      "length": 72,
+      "distance_m": -0.18030766558780906,
+      "fell": 1,
+      "fall_cause": "torso_angle",
+      "matches_saved_evaluation": true,
+      "flight_fraction": 0.4444444444444444,
+      "alternation_fraction": 0.5,
+      "walking_like": 0,
+      "model": {
+        "checkpoint": "models/dqn/batch1_dqn/seed_42/final_model.zip",
+        "checkpoint_sha256": "7119b0e24fa540f453354e21b6dae05f1659c0dbe455ba279cd99e4fd0f84269",
+        "batch": "batch1",
+        "group": "dqn",
+        "seed": 42,
+        "training_timesteps": 500000
+      }
+    },
+    {
+      "title": "DQN: improved",
+      "note": "seed 43  |  reset seed 10000",
+      "reset_seed": 10000,
+      "reward": 1403.7925128050888,
+      "length": 713,
+      "distance_m": 5.5428961025150825,
+      "fell": 1,
+      "fall_cause": "height_low",
+      "matches_saved_evaluation": true,
+      "flight_fraction": 0.44460028050490885,
+      "alternation_fraction": 0.5625,
+      "walking_like": 0,
+      "model": {
+        "checkpoint": "models/dqn/batch2_improved2_dqn/seed_43/final_model.zip",
+        "checkpoint_sha256": "6d1ae9abe56ff8fcc8cf68f461819271f4831e361eb4ba5f290a9d94ffe5a656",
+        "batch": "batch2",
+        "group": "improved2_dqn",
+        "seed": 43,
+        "training_timesteps": 500000
+      }
+    }
+  ],
+  "development_measures": {
+    "original_a2c": {
+      "43": {
+        "reward": 16.514570198426377,
+        "fell": 1.0,
+        "walking_like": 0.0,
+        "flight_fraction": 0.6245499598311481
+      },
+      "44": {
+        "reward": 303.16345696201853,
+        "fell": 1.0,
+        "walking_like": 0.0,
+        "flight_fraction": 0.035219013780763746
+      },
+      "42": {
+        "reward": 305.1019630414878,
+        "fell": 1.0,
+        "walking_like": 0.0,
+        "flight_fraction": 0.05227642170320357
+      }
+    },
+    "improved_a2c": {
+      "44": {
+        "reward": 1573.293868043831,
+        "fell": 1.0,
+        "walking_like": 0.0,
+        "flight_fraction": 0.4787131009896245
+      },
+      "42": {
+        "reward": 1602.5195994029411,
+        "fell": 0.0,
+        "walking_like": 0.0,
+        "flight_fraction": 0.3663
+      },
+      "43": {
+        "reward": 2187.720928409489,
+        "fell": 0.0,
+        "walking_like": 0.0,
+        "flight_fraction": 0.49379999999999996
+      }
+    },
+    "original_actor_critic": {
+      "42": {
+        "reward": 8.717482744350594,
+        "fell": 1.0,
+        "walking_like": 0.0,
+        "flight_fraction": 0.3852254006012822
+      },
+      "43": {
+        "reward": 86.95412718063213,
+        "fell": 1.0,
+        "walking_like": 0.0,
+        "flight_fraction": 0.03096273908870264
+      },
+      "44": {
+        "reward": 359.5381327606207,
+        "fell": 1.0,
+        "walking_like": 0.0,
+        "flight_fraction": 0.0264592850239051
+      }
+    },
+    "improved_actor_critic": {
+      "44": {
+        "reward": 169.0832799702786,
+        "fell": 0.9,
+        "walking_like": 0.0,
+        "flight_fraction": 0.0505315989247032
+      },
+      "43": {
+        "reward": 286.4404940827187,
+        "fell": 1.0,
+        "walking_like": 0.0,
+        "flight_fraction": 0.030099225415395215
+      },
+      "42": {
+        "reward": 741.6658000987361,
+        "fell": 0.6,
+        "walking_like": 0.0,
+        "flight_fraction": 0.20819918218999994
+      }
+    },
+    "original_reinforce_baseline": {
+      "42": {
+        "reward": 244.61899856522706,
+        "fell": 1.0,
+        "walking_like": 0.0,
+        "flight_fraction": 0.07444902062529292
+      },
+      "44": {
+        "reward": 247.89771873188892,
+        "fell": 1.0,
+        "walking_like": 0.0,
+        "flight_fraction": 0.07282418703481923
+      },
+      "43": {
+        "reward": 252.64294365256305,
+        "fell": 1.0,
+        "walking_like": 0.0,
+        "flight_fraction": 0.07859937735313786
+      }
+    },
+    "improved_reinforce_baseline": {
+      "43": {
+        "reward": 454.4011683985976,
+        "fell": 1.0,
+        "walking_like": 0.0,
+        "flight_fraction": 0.17555471120127913
+      },
+      "44": {
+        "reward": 511.91270761863507,
+        "fell": 1.0,
+        "walking_like": 0.0,
+        "flight_fraction": 0.35703719070848583
+      },
+      "42": {
+        "reward": 539.9718620598862,
+        "fell": 1.0,
+        "walking_like": 0.0,
+        "flight_fraction": 0.26916871353020005
+      }
+    },
+    "original_dqn": {
+      "44": {
+        "reward": -9.1920342841622,
+        "fell": 1.0,
+        "walking_like": 0.0,
+        "flight_fraction": 0.4375
+      },
+      "42": {
+        "reward": 43.49572785643544,
+        "fell": 1.0,
+        "walking_like": 0.0,
+        "flight_fraction": 0.42445200989309306
+      },
+      "43": {
+        "reward": 48.64133873195358,
+        "fell": 1.0,
+        "walking_like": 0.0,
+        "flight_fraction": 0.5710305060589544
+      }
+    },
+    "improved_dqn": {
+      "44": {
+        "reward": 939.406319893826,
+        "fell": 0.8,
+        "walking_like": 0.0,
+        "flight_fraction": 0.30983123245431055
+      },
+      "43": {
+        "reward": 1039.7240743047114,
+        "fell": 0.9,
+        "walking_like": 0.0,
+        "flight_fraction": 0.3599058092113895
+      },
+      "42": {
+        "reward": 1442.6077731257822,
+        "fell": 0.9,
+        "walking_like": 0.0,
+        "flight_fraction": 0.3682185110771272
+      }
+    }
+  },
+  "versions": {
+    "python": "3.13.2",
+    "gymnasium": "1.4.0",
+    "mujoco": "4.0.1",
+    "stable-baselines3": "2.9.2",
+    "torch": "2.11.0+cu128",
+    "numpy": "2.5.5"
+  },
+  "created": "2026-12-01T13:57:50"
+}

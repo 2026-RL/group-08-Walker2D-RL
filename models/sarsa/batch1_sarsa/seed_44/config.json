@@ -1,0 +1,94 @@
+{
+  "algo": "sarsa",
+  "env_id": "Walker2d-v5",
+  "seed": 44,
+  "run_name": "batch1_sarsa",
+  "total_timesteps": 500000,
+  "normalize": false,
+  "device": "cpu",
+  "torch_threads": 1,
+  "n_envs": 1,
+  "eval_freq": 25000,
+  "eval_episodes": 10,
+  "eval_first_seed": 20000,
+  "checkpoint_freq": 100000,
+  "recovery_freq": 25000,
+  "learner": {
+    "implementation": "from scratch (NumPy)",
+    "variant": "sarsa",
+    "states": 3456,
+    "actions": 9,
+    "features": [
+      {
+        "name": "torso_height",
+        "bin_edges": [
+          1.0,
+          1.15
+        ]
+      },
+      {
+        "name": "torso_angle",
+        "bin_edges": [
+          -0.2,
+          0.0,
+          0.2,
+          0.4,
+          0.6
+        ]
+      },
+      {
+        "name": "torso_angular_velocity",
+        "bin_edges": [
+          -1.0,
+          0.0,
+          1.0
+        ]
+      },
+      {
+        "name": "forward_velocity",
+        "bin_edges": [
+          0.0,
+          0.5,
+          1.5
+        ]
+      },
+      {
+        "name": "thigh_difference",
+        "bin_edges": [
+          -0.2,
+          0.2
+        ]
+      },
+      {
+        "name": "right_knee",
+        "bin_edges": [
+          -0.3
+        ]
+      },
+      {
+        "name": "left_knee",
+        "bin_edges": [
+          -0.3
+        ]
+      }
+    ],
+    "alpha": 0.1,
+    "gamma": 0.99,
+    "epsilon_start": 1.0,
+    "epsilon_end": 0.05,
+    "epsilon_fraction": 0.3
+  },
+  "versions": {
+    "python": "3.13.2",
+    "gymnasium": "1.4.0",
+    "mujoco": "4.0.1",
+    "stable-baselines3": "2.9.2",
+    "torch": "2.11.0+cu128",
+    "numpy": "2.5.5"
+  },
+  "git": {
+    "commit": "3d6635e348d4791ea6646102f4d62044a78030eb",
+    "uncommitted_changes": true
+  },
+  "started": "2026-12-01T03:14:40"
+}

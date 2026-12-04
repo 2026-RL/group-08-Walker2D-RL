@@ -1,0 +1,97 @@
+{
+  "kind": "evaluation",
+  "algo": "ppo",
+  "action_mode": "deterministic",
+  "env_id": "Walker2d-v5",
+  "eval_seed_first": 10000,
+  "eval_seed_last": 10019,
+  "device": "cpu",
+  "model": {
+    "checkpoint": "models/ppo/batch2_shape_walk/seed_43/final_model.zip",
+    "checkpoint_sha256": "ad7236d554b777cebbed2c44a637cb41809bf0f08b0d03bc0e615bb5747bd24d",
+    "training_seed": 43,
+    "training_timesteps": 1001472,
+    "training_config_found": true,
+    "vecnormalize": "models/ppo/batch2_shape_walk/seed_43/final_model.vecnormalize.pkl",
+    "vecnormalize_sha256": "228e2f8df6229827830dd4147a01e494f4910d5f732bab6ff89b405d820f5e7a"
+  },
+  "versions": {
+    "python": "3.13.2",
+    "gymnasium": "1.4.0",
+    "mujoco": "4.0.1",
+    "stable-baselines3": "2.9.2",
+    "torch": "2.11.0+cu128",
+    "numpy": "2.5.5"
+  },
+  "git": {
+    "commit": "3d6635e348d4791ea6646102f4d62044a78030eb",
+    "uncommitted_changes": true
+  },
+  "evaluate_py_sha256": "2d86aecda1b930e48508b579745f75a31f3b83dfe425dd3c831433de5f8dcdd8",
+  "created": "2026-12-01T12:29:07",
+  "summary": {
+    "episodes": 20,
+    "falls": 0,
+    "fall_rate": 0.0,
+    "time_limit_episodes": 20,
+    "fall_causes": {},
+    "metrics": {
+      "reward": {
+        "mean": 3028.598792030448,
+        "std": 5.08206021699969,
+        "median": 3029.042053109865,
+        "min": 3017.9376036064973,
+        "max": 3036.1260054373383
+      },
+      "length": {
+        "mean": 1000.0,
+        "std": 0.0,
+        "median": 1000.0,
+        "min": 1000.0,
+        "max": 1000.0
+      },
+      "duration_s": {
+        "mean": 8.0,
+        "std": 0.0,
+        "median": 8.0,
+        "min": 8.0,
+        "max": 8.0
+      },
+      "distance_m": {
+        "mean": 16.240302610997954,
+        "std": 0.040640775233361966,
+        "median": 16.243857791518437,
+        "min": 16.155129353639047,
+        "max": 16.30050912113972
+      },
+      "avg_velocity_mps": {
+        "mean": 2.0300378263747443,
+        "std": 0.005080096904170246,
+        "median": 2.0304822239398046,
+        "min": 2.019391169204881,
+        "max": 2.037563640142465
+      },
+      "control_cost": {
+        "mean": 1.4390343442966695,
+        "std": 0.005164083038559765,
+        "median": 1.4380537861434277,
+        "min": 1.4300989902985748,
+        "max": 1.4535655983781908
+      },
+      "forward_reward": {
+        "mean": 2030.0378263747448,
+        "std": 5.080096904170441,
+        "median": 2030.4822239398036,
+        "min": 2019.39116920488,
+        "max": 2037.5636401424651
+      },
+      "survive_reward": {
+        "mean": 1000.0,
+        "std": 0.0,
+        "median": 1000.0,
+        "min": 1000.0,
+        "max": 1000.0
+      }
+    }
+  }
+}

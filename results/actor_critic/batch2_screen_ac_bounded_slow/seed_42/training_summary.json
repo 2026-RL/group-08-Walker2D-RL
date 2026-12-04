@@ -1,0 +1,13 @@
+{
+  "algo": "actor_critic",
+  "seed": 42,
+  "run_name": "batch2_screen_ac_bounded_slow",
+  "normalize": false,
+  "timesteps_completed": 200062,
+  "training_time_sec": 635.1,
+  "training_time_note": "includes periodic evaluation; other runs may share the CPU",
+  "average_steps_per_s": 315.0,
+  "resumes": [],
+  "final_model": "models/actor_critic/batch2_screen_ac_bounded_slow/seed_42/final_model.pt",
+  "finished": "2026-12-01T10:31:46"
+}

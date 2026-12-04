@@ -1,0 +1,18 @@
+[eval] step         0 | reward     24.8 | length   25.8 | falls 10/10 | active 0.0 min
+[info] actor_critic | InvertedPendulum-v5 | seed 42 | 150,000 steps
+[eval] step    10,468 | reward   1000.0 | length 1000.0 | falls 0/10 | active 0.3 min
+[eval] step    20,946 | reward   1000.0 | length 1000.0 | falls 0/10 | active 0.7 min
+[eval] step    30,147 | reward   1000.0 | length 1000.0 | falls 0/10 | active 0.9 min
+[eval] step    40,348 | reward   1000.0 | length 1000.0 | falls 0/10 | active 1.2 min
+[eval] step    50,348 | reward   1000.0 | length 1000.0 | falls 0/10 | active 1.5 min
+[eval] step    60,348 | reward   1000.0 | length 1000.0 | falls 0/10 | active 1.8 min
+[eval] step    70,348 | reward   1000.0 | length 1000.0 | falls 0/10 | active 2.1 min
+[eval] step    80,348 | reward   1000.0 | length 1000.0 | falls 0/10 | active 2.4 min
+[eval] step    90,705 | reward   1000.0 | length 1000.0 | falls 0/10 | active 2.7 min
+[eval] step   100,705 | reward   1000.0 | length 1000.0 | falls 0/10 | active 3.0 min
+[eval] step   110,705 | reward   1000.0 | length 1000.0 | falls 0/10 | active 3.3 min
+[eval] step   120,705 | reward   1000.0 | length 1000.0 | falls 0/10 | active 3.6 min
+[eval] step   130,705 | reward   1000.0 | length 1000.0 | falls 0/10 | active 3.9 min
+[eval] step   140,705 | reward   1000.0 | length 1000.0 | falls 0/10 | active 4.2 min
+[eval] step   150,705 | reward   1000.0 | length 1000.0 | falls 0/10 | active 4.5 min
+[done] 150,705 steps, 4.5 min active

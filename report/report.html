@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Group 08: Learning to Walk with Walker2d-v5</title>
+<style>
+  @page { size: A4; margin: 11mm 11mm 10mm 11mm; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font: 8.9pt/1.25 "Times New Roman", Times, serif; color: #111; }
+  h1 { font-size: 14.5pt; margin: 0 0 1mm; text-align: center; }
+  .sub { text-align: center; font-size: 8.4pt; margin-bottom: 1.6mm; }
+  h2 { font-size: 9.8pt; margin: 1.7mm 0 0.7mm; border-bottom: 0.6pt solid #333; }
+  p { margin: 0 0 1mm; text-align: justify; }
+  ul { margin: 0 0 1mm; padding-left: 3.6mm; }
+  li { text-align: justify; }
+  .abstract { border: 0.6pt solid #666; padding: 1.2mm 2mm; margin-bottom: 1mm; }
+  .abstract p { margin: 0; }
+  .cols { column-count: 2; column-gap: 5mm; }
+  table { width: 100%; border-collapse: collapse; font-size: 7.6pt; line-height: 1.17;
+          margin: 0.5mm 0 1mm; break-inside: avoid; }
+  th, td { padding: 0.15mm 0.8mm; text-align: right; }
+  .tight { font-size: 7.2pt; }
+  .tight td, .tight th { padding: 0.15mm 0.4mm; white-space: nowrap; }
+  th:first-child, td:first-child { text-align: left; }
+  thead th { border-top: 0.8pt solid #000; border-bottom: 0.5pt solid #000; }
+  tbody tr:last-child td { border-bottom: 0.8pt solid #000; }
+  .left td, .left th { text-align: left; }
+  .cap { font-size: 7.5pt; margin: 0 0 1.2mm; text-align: justify; }
+  figure { margin: 1mm 0 0; }
+  figure img { width: 100%; display: block; }
+  .page2 { break-before: page; }
+  .refs { font-size: 7.1pt; line-height: 1.15; }
+</style>
+</head>
+<body>
+
+<h1>Learning to Walk with Walker2d-v5: What Fixes Weak Agents, and What the Reward Leaves Out</h1>
+<div class="sub"><b>Group 08, Reinforcement Learning Course Project (Autumn 2026)</b><br>
+Metla Gowtham Venkata Mahesh (24AI10037), Pareddi Sai Dinesh Reddy (24AI10041), Bokka Navadeep Pavan (24AI10019),<br>
+Sabavath Arun Singh (24AI10005), Avinash Sappati (24AI10001), Bhukya Saidulu (24AI10002)</div>
+
+<div class="abstract"><p><b>Summary.</b> We trained 11 algorithms on 2D bipedal locomotion, retrained the weak ones, and tested every model on the unmodified task.
+(i) A flight penalty with a speed cap, applied to the <i>training</i> reward only, made PPO meet our walking criteria in all 60 test episodes with no falls; no unshaped policy ever met them.
+(ii) Switching DQN and Double DQN from 1-step to 3-step targets stopped large Q-value growth and raised reward from about 140 to about 1,150–1,200.
+(iii) A decaying learning rate with normalization raised PPO from 1454 to 3862 at 500k steps, with large seed spread.
+(iv) Our REINFORCE, actor-critic and tabular agents still fall in nearly every episode. Three seeds per setup; no significance tests.</p></div>
+
+<div class="cols">
+<h2>1. Task and protocol</h2>
+<p>The observation has 17 continuous values (torso height and angle, six joint angles, nine velocities); the action is six torques in [−1, 1]. Reward per step is forward velocity + 1 while healthy − 0.001‖a‖². An episode ends when torso height leaves (0.8, 2.0) m or torso angle leaves (−1, 1) rad, or after 1000 steps (8 s).</p>
+<p>Each setup uses training seeds 42, 43, 44 and mostly 500k environment steps. Each final model runs 20 deterministic test episodes (reset seeds 10000–10019) on the original environment. <b>± is the standard deviation across training seeds.</b> Learning curves and model or video choices use separate development seeds. <i>batch1</i> (36 runs) used settings fixed in advance; <i>batch2</i> (78 jobs: 33 one-seed screening trials and 45 retraining or shaping runs) used selection rules written before the screening results.</p>
+
+<h2>2. Methods</h2>
+<ul>
+<li><b>Own code:</b> REINFORCE, REINFORCE with learned baseline and one-step actor-critic (Gaussian policy, 2×64 tanh; Lecture 05); Q-learning and SARSA (Lecture 04).</li>
+<li><b>Double DQN:</b> our decoupled target r + γQ<sub>tgt</sub>(s′, argmax<sub>a</sub> Q<sub>online</sub>(s′, a)) on Stable-Baselines3 (SB3) DQN.</li>
+<li><b>SB3:</b> PPO, SAC, TD3, A2C, DQN. <b>Baseline:</b> random actions.</li>
+<li><b>Adaptations:</b> DQN originally used 3⁶ = 729 actions (each torque in {−1, 0, 1}), later 64 (±0.5). The tables use 7 binned state variables (3,456 states) and one command per leg (9 actions).</li>
+<li><b>Not applied:</b> dynamic programming needs transition probabilities; LQR assumes linear dynamics and quadratic cost; a full-state table is infeasibly large.</li>
+</ul>
+<p>Unit tests check update directions, returns, TD and Double DQN targets, and resuming. The own policy-gradient code also learned the easier InvertedPendulum-v5 (one seed).</p>
+
+<h2>3. Original settings (batch1, about 500k steps)</h2>
+<table>
+<thead><tr><th>Algorithm</th><th>Test reward</th><th>Falls %</th><th>Speed m/s</th></tr></thead>
+<tbody>
+<tr><td>TD3</td><td>4203 ± 93</td><td>0</td><td>3.21</td></tr>
+<tr><td>SAC</td><td>3070 ± 474</td><td>33</td><td>2.66</td></tr>
+<tr><td>PPO</td><td>1454 ± 343</td><td>88</td><td>1.60</td></tr>
+<tr><td>PPO + VecNormalize</td><td>1077 ± 108</td><td>100</td><td>2.56</td></tr>
+<tr><td>REINFORCE + baseline</td><td>249 ± 4</td><td>100</td><td>0.86</td></tr>
+<tr><td>Q-learning (reduced)</td><td>242 ± 139</td><td>100</td><td>0.11</td></tr>
+<tr><td>REINFORCE</td><td>237 ± 20</td><td>100</td><td>0.84</td></tr>
+<tr><td>A2C</td><td>203 ± 176</td><td>100</td><td>0.22</td></tr>
+<tr><td>SARSA (reduced)</td><td>188 ± 101</td><td>100</td><td>−0.14</td></tr>
+<tr><td>One-step actor-critic</td><td>145 ± 186</td><td>100</td><td>−0.33</td></tr>
+<tr><td>Double DQN (729)</td><td>49 ± 3</td><td>100</td><td>−0.36</td></tr>
+<tr><td>DQN (729)</td><td>14 ± 23</td><td>100</td><td>−1.03</td></tr>
+<tr><td>Random (± over 20 episodes)</td><td>0.9 ± 6.3</td><td>100</td><td>−0.95</td></tr>
+</tbody>
+</table>
+<p>TD3 and SAC used environment steps best: first reaching development reward 3000 at a median 250k and 350k steps. This is not a speed advantage: a 500k run took about 150 min against about 14–16 min for PPO (shared laptop CPU, rough).</p>
+
+<h2>4. Algorithm improvements</h2>
+<table>
+<thead><tr><th>Algorithm (main changes)</th><th>Reward: before → after</th><th>Falls %</th></tr></thead>
+<tbody>
+<tr><td>PPO (norm., LR → 0)</td><td>1454 → <b>3862 ± 2129</b></td><td>88 → 33</td></tr>
+<tr><td>A2C (norm., 8 envs)</td><td>203 → <b>1657 ± 408</b></td><td>100 → 40</td></tr>
+<tr><td>Double DQN (see §5)</td><td>49 → <b>1222 ± 645</b></td><td>100 → 82</td></tr>
+<tr><td>DQN (see §5)</td><td>14 → <b>1149 ± 357</b></td><td>100 → 72</td></tr>
+<tr><td>REINFORCE + baseline*</td><td>249 → 506 ± 44</td><td>100 → 100</td></tr>
+<tr><td>REINFORCE*</td><td>237 → 386 ± 40</td><td>100 → 100</td></tr>
+<tr><td>Actor-critic (tanh mean, norm., lower LR)</td><td>145 → 343 ± 251</td><td>100 → 97</td></tr>
+<tr><td>SARSA (2M steps, 4× budget)</td><td>188 → 202 ± 100</td><td>100 → 100</td></tr>
+</tbody>
+</table>
+<p class="cap">*Observation normalization, 4,000-step batches, higher learning rate, no γᵗ weight (a departure from the Lecture 05 update; batch1 keeps the lecture form); the baseline version also takes several critic steps. Q-learning was not retrained: neither screening variant helped. Only these methods got extra tuning, so this is <b>not</b> a ranking of equally tuned algorithms. Seed 42 was also the screening seed.</p>
+<p><b>PPO.</b> With normalization and the same 500k steps, a constant learning rate gave 1077 ± 108 (100% falls; checkpoint of a 1M run) and a linearly decaying one 3862 ± 2129. Two seeds scored about 5,000 without falls; the third scored 1409 and always fell. We infer that smaller late updates protect good behaviour.</p>
+<p><b>Policy gradients.</b> The original baseline critic was no better than a constant (explained variance ≈ 0). In one-seed screening, repairing only the critic moved the score from 245 to 280; batching reached 396 and dropping γᵗ 545. So the weak critic was a real fault but not the main limit. With batched updates, all three baseline seeds beat all three no-baseline seeds; with original settings the two were indistinguishable. Actor-critic (TD) averaged below the Monte Carlo baseline method and varied more, with 82% of actions at the torque limit; settings also differ, so this is not a pure MC-versus-TD test.</p>
+<p><b>Negative results.</b> SARSA passed one-seed screening (228 against 110) but gave no real gain on three seeds. Original tabular runs visited only 42–53% of states; we suspect the reduced state discards information needed for balance.</p>
+<h2>5. DQN instability</h2>
+<table>
+<thead><tr><th>Setting (500k)</th><th>DQN</th><th>Double DQN</th><th>Q scale</th></tr></thead>
+<tbody>
+<tr><td>729 act., 1-step (original)</td><td>14 ± 23</td><td>49 ± 3</td><td>see text</td></tr>
+<tr><td>64 act., 1-step</td><td>135 ± 145</td><td>152 ± 163</td><td>27 to 48,006</td></tr>
+<tr><td>64 act., <b>3-step</b></td><td><b>1149 ± 357</b></td><td><b>1222 ± 645</b></td><td><b>3.4–5.1</b></td></tr>
+</tbody>
+</table>
+<p>Originally, first-state Q was 0.74–4.8 million for DQN (actual discounted return −8 to 2) and 276–299 for Double DQN (returns 26–57). The two 64-action rows differ <b>only</b> in the n-step length (normalization, learning rate 10⁻⁴); their Q column is mean max-Q in normalized reward units. Double DQN limited growth in batch1 but did <b>not</b> prevent large values in the retrained 1-step setting; with 3 steps we cannot distinguish its reward from DQN's. A 200k screen looked good, yet runs often collapsed before 500k. Slow target updates alone failed (one seed, −10); we cannot explain why. Our interpretation: 3-step targets rely less on the network's own estimate. With 3 steps, both still fell in 72–82% of test episodes (Fig. 1b, c, page 2).</p>
+
+</div>
+
+<div class="page2">
+<figure><img src="figures/learning.png" alt="Learning curves"></figure>
+<p class="cap"><b>Figure 1.</b> Development-seed learning curves, first 500k steps: mean of 3 seeds, band from lowest to highest seed. Vertical scales differ.</p>
+<div class="cols">
+<h2>6. Stable walking and reward specification</h2>
+<p>PPO (decaying LR), 1M steps. Rows 2–4 add terms cumulatively: effort (0.05‖a‖²) and upright (0.5·angle²) penalties; then a flight penalty (1.0 when no foot is down) and forward reward capped at 1.5; then one-foot (0.25) and alternation (5) bonuses. <b>All scores use the original environment.</b> “Walking-like” was fixed before any shaping run finished: no fall, flight ≤ 10%, alternating touchdowns ≥ 80%, ≥ 5 touchdowns per foot, ≥ 3 m travelled, thighs not moving together.</p>
+<table class="tight">
+<thead><tr><th>Training reward</th><th>Reward</th><th>Fall%</th><th>m/s</th><th>Flight%</th><th>Sat.%</th><th>Walk%</th></tr></thead>
+<tbody>
+<tr><td>Original</td><td>4242 ± 605</td><td>22</td><td>3.62</td><td>61</td><td>39</td><td>0</td></tr>
+<tr><td>+ effort, upright</td><td>3902 ± 721</td><td>37</td><td>3.59</td><td>59</td><td>39</td><td>0</td></tr>
+<tr><td><b>+ flight, speed cap</b></td><td><b>2830 ± 46</b></td><td><b>0</b></td><td><b>1.83</b></td><td><b>1.5</b></td><td><b>4.6</b></td><td><b>100</b></td></tr>
+<tr><td>+ step bonuses</td><td>2124 ± 1262</td><td>33</td><td>1.64</td><td>11</td><td>9</td><td>37</td></tr>
+<tr><td>Probe: healthy ×3</td><td>4396 ± 490</td><td>13</td><td>3.58</td><td>49</td><td>44</td><td>0</td></tr>
+</tbody>
+</table>
+<p class="cap">Sat.: share of torques at the limit. Walk: walking-like episodes.</p>
+<ul>
+<li>The walking policy alternates 97% of touchdowns, and its leading foot changes 2.3–2.6 times per second (an added check against a split-stance shuffle). Neither was directly rewarded. Low flight, however, was trained for, and the two key terms were never tested separately.</li>
+<li><b>Specification gap:</b> nothing in the original reward penalizes being airborne. TD3 is airborne 66% of steps and unshaped PPO 61%. TD3 gaits vary by seed, from a hop to running-like. TD3's control cost is about 0.1% of its reward. This is not a simulator exploit: the agents optimize a reward that does not ask for walking.</li>
+<li>Walking costs about one third of the original reward and half the speed. At 500k only 67 ± 58% of episodes were walking-like. The extra bonuses made training less reliable (one seed failed), possibly because contact history is unobserved.</li>
+<li><b>Negative probe:</b> tripling the healthy reward did <b>not</b> make the agent stand still.</li>
+</ul>
+
+<h2>7. Failure cases</h2>
+<p>The original seed-42 PPO fell in 20/20 deterministic episodes: it leans forward, pushes off with the right foot, lands on the left and collapses. Weak methods plateau near 240 reward, falling after about 130 steps. Videos in <i>media/</i> show falls, TD3's airborne gait, the walking policy and before/after pairs; failure clips are chosen on purpose.</p>
+</div>
+
+<figure><img src="figures/robustness.png" alt="Fall rates under perturbations"></figure>
+<p class="cap"><b>Figure 2.</b> Fall rate with one test-time perturbation at a time (no retraining; mean of 3 seeds, 20 episodes each, reset seeds 30000–30019). obs/act: noise level; push: 0.1 s force once per second; fric/mass: multiplier.</p>
+
+<div class="cols">
+<h2>8. Robustness</h2>
+<p>At equal budget, walking PPO fell less than unshaped PPO in <b>all 14</b> perturbed conditions; at half friction, 0% against 95%. It was not best everywhere: TD3 (half the steps) fell less under observation noise 0.05 and 0.1 and 100 N pushes. Hypotheses, untested: ground contact gives more chances to correct balance, though lower speed may also help; observation normalization may amplify sensor noise in PPO.</p>
+
+<h2>9. Limitations and reproducibility</h2>
+<p>Three seeds, no significance tests, and several wide spreads. One-seed screening chose settings and was misleading for SARSA and the 1-step DQN setting. SAC and TD3 were not retrained; shaping was tested only with PPO; one environment only; gait measures and the walking definition are our own. All 105 saved benchmark evaluations (2,100 episodes) replayed exactly on the same machine. One earlier PPO seed-42 run diverged from its batch1 repeat after 402 matching episodes (cause unconfirmed). A clean-install quick rerun (<code>reproduce.py --quick</code>, 75 of 75 tests) passed on the same machine; another machine and a full one-command rerun are untested. <code>python reproduce.py --quick</code> checks every step with tiny budgets; without <code>--quick</code> it runs the full pipeline (many hours).</p>
+
+<h2>10. Contributions (confirmed by the team lead)</h2>
+<table class="left">
+<thead><tr><th>Member</th><th>Contribution</th></tr></thead>
+<tbody>
+<tr><td>M. G. V. Mahesh</td><td>PPO, normalization, tuning, failure analysis</td></tr>
+<tr><td>P. Sai Dinesh Reddy</td><td>REINFORCE, baseline, actor-critic</td></tr>
+<tr><td>B. Navadeep Pavan</td><td>SAC, TD3, automated training</td></tr>
+<tr><td>S. Arun Singh</td><td>DQN, Double DQN, discretization, comparison</td></tr>
+<tr><td>Avinash Sappati</td><td>Environment, baseline, Q-learning, SARSA</td></tr>
+<tr><td>Bhukya Saidulu</td><td>Robustness, visualization, demos, reproducibility</td></tr>
+</tbody>
+</table>
+
+<h2>References</h2>
+<div class="refs">[1] Williams, <i>Mach. Learn.</i> 8, 1992. [2] Mnih et al., <i>Nature</i> 518, 2015. [3] van Hasselt, Guez, Silver, Double Q-learning, <i>AAAI</i> 2016. [4] Mnih et al., Asynchronous deep RL, <i>ICML</i> 2016. [5] Schulman et al., PPO, arXiv:1707.06347, 2017. [6] Haarnoja et al., SAC, <i>ICML</i> 2018. [7] Fujimoto et al., TD3, <i>ICML</i> 2018. [8] Raffin et al., Stable-Baselines3, <i>JMLR</i> 22, 2021. [9] Sutton and Barto, <i>Reinforcement Learning</i>, 2nd ed., 2018. [10] Gymnasium Walker2d documentation. [11] Course lecture notes 04–05.</div>
+</div>
+</div>
+</body>
+</html>

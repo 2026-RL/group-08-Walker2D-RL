@@ -1,0 +1,13 @@
+{
+  "algo": "ppo",
+  "seed": 44,
+  "run_name": "batch2_shape_probe_healthy3",
+  "normalize": true,
+  "timesteps_completed": 1001472,
+  "training_time_sec": 1911.0,
+  "training_time_note": "includes periodic evaluation; other runs may share the CPU",
+  "average_steps_per_s": 524.0,
+  "resumes": [],
+  "final_model": "models/ppo/batch2_shape_probe_healthy3/seed_44/final_model.zip",
+  "finished": "2026-12-01T13:00:49"
+}

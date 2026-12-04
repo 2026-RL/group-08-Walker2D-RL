@@ -1,0 +1,115 @@
+{
+  "kind": "speed benchmark (not training results)",
+  "logical_cpus": 12,
+  "gpu": "NVIDIA GeForce RTX 2050",
+  "single_process": [
+    {
+      "name": "environment only",
+      "device": "cpu",
+      "torch_threads": 8,
+      "measured_steps": 20000,
+      "steps_per_s": 4586.5
+    },
+    {
+      "name": "PPO (SB3 defaults)",
+      "device": "cpu",
+      "torch_threads": 1,
+      "measured_steps": 10240,
+      "steps_per_s": 691.7
+    },
+    {
+      "name": "one-step actor-critic proxy",
+      "device": "cpu",
+      "torch_threads": 1,
+      "measured_steps": 3000,
+      "steps_per_s": 256.4
+    },
+    {
+      "name": "PPO (SB3 defaults)",
+      "device": "cpu",
+      "torch_threads": 8,
+      "measured_steps": 10240,
+      "steps_per_s": 643.1
+    },
+    {
+      "name": "one-step actor-critic proxy",
+      "device": "cpu",
+      "torch_threads": 8,
+      "measured_steps": 3000,
+      "steps_per_s": 307.4
+    },
+    {
+      "name": "SAC (SB3 defaults)",
+      "device": "cpu",
+      "torch_threads": 8,
+      "measured_steps": 2000,
+      "steps_per_s": 66.1
+    },
+    {
+      "name": "DQN, 729 actions",
+      "device": "cpu",
+      "torch_threads": 8,
+      "measured_steps": 4000,
+      "steps_per_s": 605.2
+    },
+    {
+      "name": "SAC (SB3 defaults)",
+      "device": "cuda",
+      "torch_threads": 8,
+      "measured_steps": 2000,
+      "steps_per_s": 42.0
+    },
+    {
+      "name": "DQN, 729 actions",
+      "device": "cuda",
+      "torch_threads": 8,
+      "measured_steps": 4000,
+      "steps_per_s": 349.4
+    }
+  ],
+  "parallel_ppo": [
+    {
+      "workers": 2,
+      "total_steps_per_s": 1492.0,
+      "per_run_steps_per_s": [
+        771.9,
+        720.1
+      ]
+    },
+    {
+      "workers": 4,
+      "total_steps_per_s": 2467.9,
+      "per_run_steps_per_s": [
+        646.8,
+        618.3,
+        589.9,
+        612.9
+      ]
+    },
+    {
+      "workers": 6,
+      "total_steps_per_s": 3885.6,
+      "per_run_steps_per_s": [
+        642.2,
+        667.2,
+        645.1,
+        658.1,
+        637.0,
+        636.1
+      ]
+    }
+  ],
+  "versions": {
+    "python": "3.13.2",
+    "gymnasium": "1.4.0",
+    "mujoco": "4.0.1",
+    "stable-baselines3": "2.9.2",
+    "torch": "2.11.0+cu128",
+    "numpy": "2.5.5"
+  },
+  "git": {
+    "commit": "3d6635e348d4791ea6646102f4d62044a78030eb",
+    "uncommitted_changes": true
+  },
+  "created": "2026-11-30T23:54:55"
+}

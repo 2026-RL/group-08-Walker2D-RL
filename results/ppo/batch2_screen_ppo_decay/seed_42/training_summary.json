@@ -1,0 +1,13 @@
+{
+  "algo": "ppo",
+  "seed": 42,
+  "run_name": "batch2_screen_ppo_decay",
+  "normalize": true,
+  "timesteps_completed": 501760,
+  "training_time_sec": 741.7,
+  "training_time_note": "includes periodic evaluation; other runs may share the CPU",
+  "average_steps_per_s": 676.5,
+  "resumes": [],
+  "final_model": "models/ppo/batch2_screen_ppo_decay/seed_42/final_model.zip",
+  "finished": "2026-12-01T10:20:41"
+}

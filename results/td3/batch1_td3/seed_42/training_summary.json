@@ -1,0 +1,13 @@
+{
+  "algo": "td3",
+  "seed": 42,
+  "run_name": "batch1_td3",
+  "normalize": false,
+  "timesteps_completed": 500000,
+  "training_time_sec": 8850.1,
+  "training_time_note": "includes periodic evaluation; other runs may share the CPU",
+  "average_steps_per_s": 56.5,
+  "resumes": [],
+  "final_model": "models/td3/batch1_td3/seed_42/final_model.zip",
+  "finished": "2026-12-01T05:43:33"
+}

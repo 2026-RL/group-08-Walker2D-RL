@@ -1,0 +1,13 @@
+{
+  "algo": "actor_critic",
+  "seed": 44,
+  "run_name": "batch1_actor_critic",
+  "normalize": false,
+  "timesteps_completed": 500157,
+  "training_time_sec": 1774.7,
+  "training_time_note": "includes periodic evaluation; other runs may share the CPU",
+  "average_steps_per_s": 281.8,
+  "resumes": [],
+  "final_model": "models/actor_critic/batch1_actor_critic/seed_44/final_model.pt",
+  "finished": "2026-12-01T02:16:33"
+}

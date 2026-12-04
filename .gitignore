@@ -1,0 +1,76 @@
+# Files in this list stay on the author's disk but are not part of the submission.
+# `git add -A` is therefore safe: it adds only the submission files.
+
+# --- Private course material ---
+references/
+
+# --- Tool, editor and machine-specific files ---
+CLAUDE.md
+.claude/
+.vscode/
+.idea/
+.env
+.env.*
+MUJOCO_LOG.TXT
+Thumbs.db
+.DS_Store
+start_batch.ps1
+
+# --- Environments, caches, temporary files ---
+.venv/
+.venv*/
+venv/
+__pycache__/
+*.py[cod]
+*.lock
+*.tmp
+*_interrupted_*/
+*_partial_*
+*.before_resume_*
+**/seed_999/
+reproduction/
+
+# --- Internal project management and presentation preparation (not for evaluation) ---
+docs/PROJECT_STATUS.md
+docs/SUBMISSION_MANIFEST.md
+docs/SUBMISSION_FILELIST.txt
+docs/presentation/
+
+# --- Superseded or redundant media ---
+report/Group08_Walker2D_Report.pdf
+media/PPT/Group08_Walker2D_Presentation.pptx
+media/PPT/Group08_Walker2D_Presentation.pdf
+media/PPT/assets/
+media/PPT/clips/
+media/*_sd.*
+media/untrained_demo_original.*
+media/failure_cases_original_ppo.*
+
+# --- Superseded results (the *_corrected_* folders are authoritative) ---
+results/benchmark/final/
+results/comparison/final/
+
+# --- Run bookkeeping that is duplicated elsewhere or machine-specific.
+#     (The batch1 and batch2 code_snapshot folders are kept as provenance; those of later
+#     additions are not.) ---
+results/experiments/*/joblogs/
+results/experiments/*/console_*
+results/experiments/*/additions_*/
+**/progress.json
+**/*tfevents*
+
+# --- Models: keep final models, the 500k checkpoints used by saved evaluations, and their
+#     normalization files. Drop recovery slots (replay buffers) and other checkpoints. ---
+models/**/recovery/
+models/**/checkpoints/step_*
+!models/**/checkpoints/step_501760.zip
+!models/**/checkpoints/step_501760.vecnormalize.pkl
+!models/**/checkpoints/step_5000*.npz
+!models/**/checkpoints/step_5001*.npz
+models/ppo/seed_*/checkpoints/
+# Screening runs were never tested on the final test seeds; only their learning curves and
+# summaries are kept.
+models/*/*screen*/**/*.zip
+models/*/*screen*/**/*.pkl
+models/*/*screen*/**/*.pt
+models/*/*screen*/**/*.npz

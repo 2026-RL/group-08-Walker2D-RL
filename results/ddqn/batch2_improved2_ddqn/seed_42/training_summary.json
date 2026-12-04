@@ -1,0 +1,13 @@
+{
+  "algo": "ddqn",
+  "seed": 42,
+  "run_name": "batch2_improved2_ddqn",
+  "normalize": true,
+  "timesteps_completed": 500000,
+  "training_time_sec": 1192.9,
+  "training_time_note": "includes periodic evaluation; other runs may share the CPU",
+  "average_steps_per_s": 419.1,
+  "resumes": [],
+  "final_model": "models/ddqn/batch2_improved2_ddqn/seed_42/final_model.zip",
+  "finished": "2026-12-01T13:38:53"
+}

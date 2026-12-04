@@ -1,0 +1,13 @@
+{
+  "algo": "reinforce",
+  "seed": 43,
+  "run_name": "batch1_reinforce",
+  "normalize": false,
+  "timesteps_completed": 500039,
+  "training_time_sec": 251.5,
+  "training_time_note": "includes periodic evaluation; other runs may share the CPU",
+  "average_steps_per_s": 1988.2,
+  "resumes": [],
+  "final_model": "models/reinforce/batch1_reinforce/seed_43/final_model.pt",
+  "finished": "2026-12-01T01:41:38"
+}

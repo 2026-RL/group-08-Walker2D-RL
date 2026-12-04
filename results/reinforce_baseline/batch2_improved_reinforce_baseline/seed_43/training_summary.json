@@ -1,0 +1,13 @@
+{
+  "algo": "reinforce_baseline",
+  "seed": 43,
+  "run_name": "batch2_improved_reinforce_baseline",
+  "normalize": false,
+  "timesteps_completed": 502810,
+  "training_time_sec": 396.2,
+  "training_time_note": "includes periodic evaluation; other runs may share the CPU",
+  "average_steps_per_s": 1269.1,
+  "resumes": [],
+  "final_model": "models/reinforce_baseline/batch2_improved_reinforce_baseline/seed_43/final_model.pt",
+  "finished": "2026-12-01T11:06:36"
+}

@@ -1,0 +1,65 @@
+{
+ "note": "greedy policy, 3 episodes on development seeds 20000-20002; Q is in units of the normalized training reward",
+ "rows": [
+  {
+   "algo": "dqn",
+   "seed": 42,
+   "steps": 408,
+   "mean_max_q": 336.3547695384306,
+   "max_max_q": 433.5004577636719,
+   "distinct_actions": 36,
+   "reward_per_episode": 87.08451935636397,
+   "ret_rms_std": 27.001691718799805
+  },
+  {
+   "algo": "dqn",
+   "seed": 43,
+   "steps": 51,
+   "mean_max_q": 48006.237055759804,
+   "max_max_q": 55612.57421875,
+   "distinct_actions": 3,
+   "reward_per_episode": -12.030340515043768,
+   "ret_rms_std": 35.71912121579042
+  },
+  {
+   "algo": "dqn",
+   "seed": 44,
+   "steps": 535,
+   "mean_max_q": 5825.430163460134,
+   "max_max_q": 7914.60498046875,
+   "distinct_actions": 4,
+   "reward_per_episode": 293.68674468565774,
+   "ret_rms_std": 32.98359507486429
+  },
+  {
+   "algo": "ddqn",
+   "seed": 42,
+   "steps": 460,
+   "mean_max_q": 160.84445857172426,
+   "max_max_q": 208.78929138183594,
+   "distinct_actions": 36,
+   "reward_per_episode": 98.98301441778709,
+   "ret_rms_std": 26.19031281575101
+  },
+  {
+   "algo": "ddqn",
+   "seed": 43,
+   "steps": 396,
+   "mean_max_q": 8574.74576141136,
+   "max_max_q": 14670.9365234375,
+   "distinct_actions": 9,
+   "reward_per_episode": 12.328568454899889,
+   "ret_rms_std": 33.53639557496083
+  },
+  {
+   "algo": "ddqn",
+   "seed": 44,
+   "steps": 2590,
+   "mean_max_q": 27.248618623505,
+   "max_max_q": 32.03810119628906,
+   "distinct_actions": 52,
+   "reward_per_episode": 483.9990924305926,
+   "ret_rms_std": 35.86538139673818
+  }
+ ]
+}

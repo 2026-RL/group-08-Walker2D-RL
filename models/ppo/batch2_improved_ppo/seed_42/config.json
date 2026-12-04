@@ -1,0 +1,68 @@
+{
+  "algo": "ppo",
+  "env_id": "Walker2d-v5",
+  "seed": 42,
+  "run_name": "batch2_improved_ppo",
+  "total_timesteps": 500000,
+  "normalize": true,
+  "device": "cpu",
+  "variant": "ppo_decay",
+  "variant_spec": {
+    "algo": "ppo",
+    "normalize": true,
+    "linear_lr": true,
+    "hparams": {}
+  },
+  "torch_threads": 1,
+  "n_envs": 1,
+  "eval_freq": 25000,
+  "eval_episodes": 10,
+  "eval_first_seed": 20000,
+  "checkpoint_freq": 100000,
+  "recovery_freq": 25000,
+  "learner": {
+    "implementation": "Stable-Baselines3",
+    "settings_passed_to_sb3 (others are SB3 defaults)": {
+      "n_steps": 2048,
+      "batch_size": 64,
+      "n_epochs": 10,
+      "learning_rate": 0.0003,
+      "gamma": 0.99,
+      "gae_lambda": 0.95,
+      "clip_range": 0.2,
+      "ent_coef": 0.0,
+      "vf_coef": 0.5,
+      "max_grad_norm": 0.5,
+      "policy_kwargs": {
+        "net_arch": {
+          "pi": [
+            64,
+            64
+          ],
+          "vf": [
+            64,
+            64
+          ]
+        },
+        "activation_fn": "Tanh"
+      }
+    },
+    "n_envs": 1,
+    "normalize": true,
+    "linear_lr": true,
+    "shaping": null
+  },
+  "versions": {
+    "python": "3.13.2",
+    "gymnasium": "1.4.0",
+    "mujoco": "4.0.1",
+    "stable-baselines3": "2.9.2",
+    "torch": "2.11.0+cu128",
+    "numpy": "2.5.5"
+  },
+  "git": {
+    "commit": "3d6635e348d4791ea6646102f4d62044a78030eb",
+    "uncommitted_changes": true
+  },
+  "started": "2026-12-01T10:35:05"
+}

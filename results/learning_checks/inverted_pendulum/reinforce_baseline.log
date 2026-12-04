@@ -1,0 +1,18 @@
+[eval] step         0 | reward     24.8 | length   25.8 | falls 10/10 | active 0.0 min
+[info] reinforce_baseline | InvertedPendulum-v5 | seed 42 | 150,000 steps
+[eval] step    10,064 | reward    128.6 | length  129.6 | falls 10/10 | active 0.0 min
+[eval] step    20,167 | reward    297.7 | length  298.7 | falls 10/10 | active 0.1 min
+[eval] step    30,047 | reward    253.7 | length  254.7 | falls 10/10 | active 0.1 min
+[eval] step    40,264 | reward    389.6 | length  390.6 | falls 10/10 | active 0.1 min
+[eval] step    50,386 | reward   1000.0 | length 1000.0 | falls 0/10 | active 0.2 min
+[eval] step    60,857 | reward   1000.0 | length 1000.0 | falls 0/10 | active 0.2 min
+[eval] step    70,294 | reward   1000.0 | length 1000.0 | falls 0/10 | active 0.3 min
+[eval] step    80,899 | reward   1000.0 | length 1000.0 | falls 0/10 | active 0.3 min
+[eval] step    90,580 | reward   1000.0 | length 1000.0 | falls 0/10 | active 0.4 min
+[eval] step   100,632 | reward   1000.0 | length 1000.0 | falls 0/10 | active 0.4 min
+[eval] step   110,699 | reward   1000.0 | length 1000.0 | falls 0/10 | active 0.4 min
+[eval] step   120,827 | reward   1000.0 | length 1000.0 | falls 0/10 | active 0.5 min
+[eval] step   130,177 | reward   1000.0 | length 1000.0 | falls 0/10 | active 0.5 min
+[eval] step   140,367 | reward   1000.0 | length 1000.0 | falls 0/10 | active 0.6 min
+[eval] step   150,446 | reward   1000.0 | length 1000.0 | falls 0/10 | active 0.6 min
+[done] 150,446 steps, 0.6 min active

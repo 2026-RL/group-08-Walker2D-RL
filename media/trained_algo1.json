@@ -1,0 +1,94 @@
+{
+  "video": "media/trained_algo1.mp4",
+  "env_id": "Walker2d-v5",
+  "resolution": [
+    1440,
+    720
+  ],
+  "playback_speed": 0.5,
+  "fps": 31.25,
+  "frames": 623,
+  "duration_s": 19.936,
+  "title_card": [
+    "Algorithm 1: original PPO, 501,760 steps",
+    "One seed. It moves forward but is unstable: it falls.",
+    "First 3 test seeds, 0.5x speed."
+  ],
+  "episodes": [
+    {
+      "title": "Original PPO seed 42",
+      "note": "",
+      "reset_seed": 10000,
+      "reward": 680.7409008499841,
+      "length": 238,
+      "distance_m": 3.5581424549040555,
+      "fell": 1,
+      "fall_cause": "height_low",
+      "matches_saved_evaluation": true,
+      "flight_fraction": 0.41596638655462187,
+      "alternation_fraction": 1.0,
+      "walking_like": 0,
+      "model": {
+        "checkpoint": "models/ppo/seed_42/ppo_walker2d_final.zip",
+        "checkpoint_sha256": "5bfdd231a09e13c94d91784c210ce030010523df4255b0da5fc1901270f4e783",
+        "batch": "original",
+        "group": "ppo",
+        "seed": 42,
+        "training_timesteps": 501760
+      }
+    },
+    {
+      "title": "Original PPO seed 42",
+      "note": "",
+      "reset_seed": 10001,
+      "reward": 911.3042195681614,
+      "length": 300,
+      "distance_m": 4.908530153169401,
+      "fell": 1,
+      "fall_cause": "height_low",
+      "matches_saved_evaluation": true,
+      "flight_fraction": 0.42333333333333334,
+      "alternation_fraction": 0.625,
+      "walking_like": 0,
+      "model": {
+        "checkpoint": "models/ppo/seed_42/ppo_walker2d_final.zip",
+        "checkpoint_sha256": "5bfdd231a09e13c94d91784c210ce030010523df4255b0da5fc1901270f4e783",
+        "batch": "original",
+        "group": "ppo",
+        "seed": 42,
+        "training_timesteps": 501760
+      }
+    },
+    {
+      "title": "Original PPO seed 42",
+      "note": "",
+      "reset_seed": 10002,
+      "reward": 676.2546324395304,
+      "length": 246,
+      "distance_m": 3.4588533110027844,
+      "fell": 1,
+      "fall_cause": "height_low",
+      "matches_saved_evaluation": true,
+      "flight_fraction": 0.37398373983739835,
+      "alternation_fraction": 0.5714285714285714,
+      "walking_like": 0,
+      "model": {
+        "checkpoint": "models/ppo/seed_42/ppo_walker2d_final.zip",
+        "checkpoint_sha256": "5bfdd231a09e13c94d91784c210ce030010523df4255b0da5fc1901270f4e783",
+        "batch": "original",
+        "group": "ppo",
+        "seed": 42,
+        "training_timesteps": 501760
+      }
+    }
+  ],
+  "versions": {
+    "python": "3.13.2",
+    "gymnasium": "1.4.0",
+    "mujoco": "4.0.1",
+    "stable-baselines3": "2.9.2",
+    "torch": "2.11.0+cu128",
+    "numpy": "2.5.5"
+  },
+  "created": "2026-12-01T13:59:27"
+}
