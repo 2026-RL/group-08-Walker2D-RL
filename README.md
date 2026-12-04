@@ -6,6 +6,7 @@
 > - **Final presentation video (about 6 min 10 s, 1080p):** [`media/PPT/Group08_Walker2D_Final_Presentation.mp4`](media/PPT/Group08_Walker2D_Final_Presentation.mp4)
 > - **Presentation slides:** [PowerPoint](media/PPT/Group08_Walker2D_Presentation_r2.pptx) · [PDF](media/PPT/Group08_Walker2D_Presentation_r2.pdf)
 > - **Two-page report:** [`report/Group08_Walker2D_Report_r2.pdf`](report/Group08_Walker2D_Report_r2.pdf)
+> - **GitHub Release v1.0** (report, slides, final video and simulation videos as downloads): [2026-RL/group-08-Walker2D-RL/releases/tag/v1.0](https://github.com/2026-RL/group-08-Walker2D-RL/releases/tag/v1.0)
 > - **Evidence and limits:** [`docs/RESEARCH_FINDINGS.md`](docs/RESEARCH_FINDINGS.md) · **Reproduction notes:** [`docs/REPRODUCIBILITY.md`](docs/REPRODUCIBILITY.md)
 
 **Main findings.** 11 algorithms (plus a PPO normalization setting and a random baseline) were trained with 3 seeds each, and the weak ones were then retrained.
@@ -322,6 +323,7 @@ Any local `seed_999` folders are a 2,048-step pipeline smoke test, not a result.
 | Training curves (3 seeds) | [`logs/`](logs/) |
 | Evaluations, benchmark, comparison tables and plots | [`results/`](results/) |
 | Trained models and normalization files | [`models/`](models/) |
+| GitHub Release `v1.0` (all deliverables above as downloads; the tag marks the submission commit `0c78bee`) | [releases/tag/v1.0](https://github.com/2026-RL/group-08-Walker2D-RL/releases/tag/v1.0) |
 | Simulation videos (untrained, trained, failure cases and more) | [`media/`](media/), listed below |
 | Research findings, algorithm notes, reproduction notes | [`docs/`](docs/) |
 
@@ -367,7 +369,7 @@ A box is ticked only when the item exists in this repository and has been checke
   - [x] Codebase reproducible via single CLI command (`reproduce.py`). Quick mode is verified; full-scale retraining as one command was not run, and no automatic code formatter was run.
   - [x] Final presentation slides and recorded presentation video in `media/PPT/` (see the links at the top).
   - [ ] **3-minute technical summary video on YouTube (unlisted) linked here: not submitted. This remains an outstanding course requirement.** No separate three-minute video was produced.
-  - [ ] Final PDF report and HD videos tagged as GitHub Release `v1.0` (pending).
+  - [x] Final PDF report and HD videos tagged as GitHub Release `v1.0`: [release page](https://github.com/2026-RL/group-08-Walker2D-RL/releases/tag/v1.0) (all 13 files checked against the repository).
 
 ---
 
