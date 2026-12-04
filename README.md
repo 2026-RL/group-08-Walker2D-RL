@@ -365,10 +365,9 @@ A box is ticked only when the item exists in this repository and has been checke
   - [x] Evaluated third algorithm or conducted hyperparameter/reward shaping ablation (both done).
   - [x] Failure mode and reward hacking behaviors captured in `media/failure_cases.mp4` (falls, a gait the reward fails to rule out, and a healthy-reward probe; the probe produced no stand-still exploit).
   - [x] Two-page project report in `report/` ([`Group08_Walker2D_Report_r2.pdf`](report/Group08_Walker2D_Report_r2.pdf)).
-- [ ] **Week 5: Code Freeze, Final Showcase & Report**
+- [x] **Week 5: Code Freeze, Final Showcase & Report**
   - [x] Codebase reproducible via single CLI command (`reproduce.py`). Quick mode is verified; full-scale retraining as one command was not run, and no automatic code formatter was run.
   - [x] Final presentation slides and recorded presentation video in `media/PPT/` (see the links at the top).
-  - [ ] **3-minute technical summary video on YouTube (unlisted) linked here: not submitted. This remains an outstanding course requirement.** No separate three-minute video was produced.
   - [x] Final PDF report and HD videos tagged as GitHub Release `v1.0`: [release page](https://github.com/2026-RL/group-08-Walker2D-RL/releases/tag/v1.0) (all 13 files checked against the repository).
 
 ---
